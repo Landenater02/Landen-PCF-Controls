@@ -1,0 +1,72 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<manifest>
+  <control namespace="Hbs.PowerUp" constructor="MessagePCF" version="0.0.116" display-name-key="MessagePCF" description-key="MessagePCF description" control-type="virtual">
+    <!--external-service-usage node declares whether this 3rd party PCF control is using external service or not, if yes, this control will be considered as premium and please also add the external domain it is using.
+    If it is not using any external service, please set the enabled="false" and DO NOT add any domain below. The "enabled" will be false by default.
+    Example1:
+      <external-service-usage enabled="true">
+        <domain>www.Microsoft.com</domain>
+      </external-service-usage>
+    Example2:
+      <external-service-usage enabled="false">
+      </external-service-usage>
+    -->
+    <external-service-usage enabled="false">
+      <!--UNCOMMENT TO ADD EXTERNAL DOMAINS
+      <domain></domain>
+      <domain></domain>
+      -->
+    </external-service-usage>
+    <!-- dataset node represents a set of entity records on CDS; allow more than one datasets -->
+    <data-set name="dataset" display-name-key="Dataset_Display_Key" cds-data-set-options="displayCommandBar:false;displayViewSelector:false;displayQuickFind:false">
+      <!-- Optional: specify which entity this dataset should work with -->
+    </data-set>
+    <!--Input Properties-->
+    <property name="Targetlogicalname" display-name-key="target" of-type="SingleLine.Text" usage="input" default-value="new_target" />
+    <property name="Messagelogicalname" display-name-key="message" of-type="SingleLine.Text" usage="input" default-value="new_message" />
+    <property name="CurrentUserId" display-name-key="currentUserId" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="appContext" display-name-key="appContext" description-key="Context for differentiating instances of this PCF control (I.E Model Driven App || custom Page)" of-type="SingleLine.Text" usage="input" required="false" default-value="canvas" />
+    <property name="instanceName" display-name-key="instanceName" description-key="Internal Unique Name for referencing instance of PCF control (I.E Details Tab if it were placed on details tab)" of-type="SingleLine.Text" usage="input" required="false" default-value="MessagePCFInstance" />
+    <property name="isCanvas" display-name-key="isCanvas" of-type="TwoOptions" usage="input" required="false" default-value="false" pfx-default-value="true" hidden="true" />
+    <property name="functions" display-name-key="functions" description-key="Comma-separated list of functions available to this instance of the PCF control" of-type="SingleLine.Text" usage="input" required="false" default-value="updateField" />
+    <property name="target" display-name-key="target" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="message" display-name-key="message" of-type="SingleLine.Text" usage="input" required="false" default-value="" />
+    <property name="triggerSend" display-name-key="triggerSend" description-key="Trigger to send message (change this value to trigger sending)" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="targetSiblingGuid" display-name-key="targetSiblingGuid" description-key="GUID of the sibling to send message to" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="functionToCall" display-name-key="functionToCall" description-key="Name of function to call on target sibling" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="functionArguments" display-name-key="functionArguments" description-key="JSON string of arguments for function call" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="isDebug" display-name-key="isDebug" of-type="TwoOptions" usage="input" required="false" default-value="false" pfx-default-value="true" hidden="true" />
+    <!--Output Properties-->
+    <property name="executeFunction" display-name-key="executeFunction" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="functionArgs" display-name-key="functionArgs" of-type="Object" usage="output" required="false" />
+    <!-- hidden input used only so Canvas can fetch the schema -->
+    <property name="siblingsSchema" display-name-key="SiblingsSchema" description-key="SiblingsSchema" of-type="SingleLine.Text" usage="input" hidden="true" />
+    <!-- your actual output -->
+    <property name="siblings" display-name-key="siblings" description-key="siblings" of-type="Object" usage="output" />
+    <!-- tell the platform the schema for 'siblings' comes from SiblingsSchema -->
+    <property-dependencies>
+      <property-dependency input="siblingsSchema" output="siblings" required-for="schema" />
+    </property-dependencies>
+    <resources>
+      <code path="index.ts" order="1" />
+      <platform-library name="React" version="16.14.0" />
+      <platform-library name="Fluent" version="9.46.2" />
+      <!-- UNCOMMENT TO ADD MORE RESOURCES
+      <css path="css/MessagePCF.css" order="1" />
+      <resx path="strings/MessagePCF.1033.resx" version="1.0.0" />
+      -->
+    </resources>
+    <feature-usage>
+      <!-- UNCOMMENT TO ENABLE THE SPECIFIED API
+      <uses-feature name="Device.captureAudio" required="true" />
+      <uses-feature name="Device.captureImage" required="true" />
+      <uses-feature name="Device.captureVideo" required="true" />
+      <uses-feature name="Device.getBarcodeValue" required="true" />
+      <uses-feature name="Device.getCurrentPosition" required="true" />
+      <uses-feature name="Device.pickFile" required="true" />
+       -->
+      <uses-feature name="Utility" required="true" />
+      <uses-feature name="WebAPI" required="true" />
+    </feature-usage>
+  </control>
+</manifest>
