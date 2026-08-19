@@ -1,0 +1,6243 @@
+.landen-email-editor {
+  --landen-accent: #0f6cbd;
+  --landen-accent-strong: #115ea3;
+  --landen-accent-soft: #eff6fc;
+  --landen-border: #d1d1d1;
+  --landen-text: #242424;
+  --landen-muted: #616161;
+  --landen-soft: #f5f5f5;
+  --landen-surface: #ffffff;
+  --landen-shadow: rgba(0, 0, 0, 0.08);
+  background: var(--landen-surface);
+  color: var(--landen-text);
+  font-family: "Segoe UI", Arial, sans-serif;
+  height: 100%;
+  min-height: 680px;
+  position: relative;
+  width: 100%;
+}
+
+/* First-party block editor. Dynamic values are semantic Tiptap atoms in rich
+   content and atomic contenteditable spans in source/property fields. */
+.landen-email-canvas {
+  container-type: inline-size;
+  overflow: visible;
+}
+
+.landen-email-body-editor {
+  background: #f5f7fa;
+  border-top: 1px solid #dbe3ed;
+  display: grid;
+  grid-template-columns: 154px minmax(420px, 1fr) 248px;
+  min-height: 620px;
+  width: 100%;
+}
+
+.landen-email-body-editor button,
+.landen-email-body-editor input,
+.landen-email-body-editor select {
+  font: inherit;
+}
+
+.landen-email-body-editor button {
+  cursor: pointer;
+}
+
+.landen-email-body-editor button:disabled {
+  cursor: default;
+  opacity: .48;
+}
+
+.landen-email-body-editor__palette,
+.landen-email-body-editor__inspector {
+  background: #fff;
+  min-width: 0;
+}
+
+.landen-email-body-editor__palette {
+  border-right: 1px solid #dbe3ed;
+  padding: 14px 10px;
+}
+
+.landen-email-body-editor__inspector {
+  border-left: 1px solid #dbe3ed;
+  max-height: 820px;
+  overflow: auto;
+  padding: 14px 12px 24px;
+  position: sticky;
+  top: 0;
+}
+
+.landen-email-body-editor__palette header,
+.landen-email-body-editor__inspector > header {
+  margin-bottom: 12px;
+}
+
+.landen-email-body-editor__palette h3,
+.landen-email-body-editor__inspector h3,
+.landen-email-body-editor__row-picker h4 {
+  color: var(--landen-text);
+  font-size: 14px;
+  margin: 3px 0;
+}
+
+.landen-email-body-editor__palette header p,
+.landen-email-body-editor__inspector header p,
+.landen-email-body-editor__row-picker p {
+  color: var(--landen-muted);
+  font-size: 10.5px;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.landen-email-body-editor__eyebrow {
+  color: var(--landen-accent-strong);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.landen-email-body-editor__palette-grid {
+  display: grid;
+  gap: 6px;
+}
+
+.landen-email-body-editor__palette-item {
+  align-items: center;
+  background: #fff;
+  border: 1px solid #dbe3ed;
+  border-radius: 7px;
+  color: var(--landen-text);
+  display: grid;
+  gap: 1px 7px;
+  grid-template-columns: 27px minmax(0, 1fr);
+  padding: 7px;
+  text-align: left;
+}
+
+.landen-email-body-editor__palette-item:hover {
+  background: var(--landen-accent-soft);
+  border-color: #8fbde8;
+}
+
+.landen-email-body-editor__palette-item > span {
+  align-items: center;
+  background: #edf4fb;
+  border-radius: 5px;
+  color: var(--landen-accent-strong);
+  display: flex;
+  font-size: 9px;
+  font-weight: 700;
+  grid-row: 1 / 3;
+  height: 27px;
+  justify-content: center;
+}
+
+.landen-email-body-editor__palette-item strong {
+  font-size: 11px;
+}
+
+.landen-email-body-editor__palette-item small {
+  color: var(--landen-muted);
+  font-size: 8.5px;
+  line-height: 1.25;
+}
+
+.landen-email-body-editor__row-picker {
+  border-top: 1px solid #e7ebf0;
+  margin-top: 14px;
+  padding-top: 12px;
+}
+
+.landen-email-body-editor__row-picker > div {
+  display: grid;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.landen-email-body-editor__row-picker button {
+  align-items: center;
+  background: #fff;
+  border: 1px solid #dbe3ed;
+  border-radius: 6px;
+  color: #3b4652;
+  display: flex;
+  font-size: 10px;
+  gap: 7px;
+  padding: 6px 7px;
+}
+
+.landen-email-body-editor__row-picker button > span {
+  display: flex;
+  gap: 2px;
+  height: 15px;
+  width: 30px;
+}
+
+.landen-email-body-editor__row-picker button i {
+  background: #cfe5f8;
+  border: 1px solid #78add9;
+  border-radius: 2px;
+  flex: 1;
+}
+
+.landen-email-body-editor__stage {
+  background: #eef1f5;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.landen-email-body-editor__stage-toolbar {
+  align-items: center;
+  background: #fff;
+  border-bottom: 1px solid #dbe3ed;
+  display: flex;
+  justify-content: space-between;
+  min-height: 50px;
+  padding: 8px 13px;
+}
+
+.landen-email-body-editor__stage-toolbar > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.landen-email-body-editor__stage-toolbar strong {
+  color: var(--landen-text);
+  font-size: 12px;
+}
+
+.landen-email-body-editor__stage-toolbar small,
+.landen-email-body-editor__stage-toolbar > span {
+  color: var(--landen-muted);
+  font-size: 9px;
+}
+
+.landen-email-body-editor__canvas {
+  min-height: 570px;
+  overflow: auto;
+  padding: 24px 18px 56px;
+}
+
+.landen-email-body-editor__canvas > div {
+  background: #fff;
+  box-shadow: 0 7px 25px rgba(25, 45, 70, .12);
+  margin: 0 auto;
+  min-height: 340px;
+  width: 100%;
+}
+
+.landen-email-body-editor__row {
+  border: 1px solid transparent;
+  min-width: 0;
+  position: relative;
+}
+
+.landen-email-body-editor__row:hover {
+  border-color: #b9d7ef;
+}
+
+.landen-email-body-editor__row-controls,
+.landen-email-body-editor__block-controls {
+  align-items: center;
+  background: #f8fbfe;
+  border: 1px solid #bfd8ee;
+  color: #3e586f;
+  display: flex;
+  font-size: 9px;
+  justify-content: space-between;
+  opacity: 0;
+  padding: 3px 5px;
+  pointer-events: none;
+  position: absolute;
+  transition: opacity .12s ease;
+  z-index: 8;
+}
+
+.landen-email-body-editor__row-controls {
+  left: -1px;
+  right: -1px;
+  top: -23px;
+}
+
+.landen-email-body-editor__row:hover > .landen-email-body-editor__row-controls,
+.landen-email-body-editor__block:hover > .landen-email-body-editor__block-controls,
+.landen-email-body-editor__block.is-selected > .landen-email-body-editor__block-controls {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.landen-email-body-editor__row-controls > div,
+.landen-email-body-editor__block-controls > div {
+  display: flex;
+  gap: 2px;
+}
+
+.landen-email-body-editor__row-controls button,
+.landen-email-body-editor__block-controls button {
+  background: #fff;
+  border: 1px solid #c9d8e5;
+  border-radius: 3px;
+  color: #304a62;
+  font-size: 8px;
+  padding: 2px 4px;
+}
+
+.landen-email-body-editor__columns {
+  align-items: stretch;
+  display: flex;
+  min-height: 56px;
+  width: 100%;
+}
+
+.landen-email-body-editor__column {
+  border: 1px dashed transparent;
+  box-sizing: border-box;
+  min-width: 0;
+  position: relative;
+}
+
+.landen-email-body-editor__column.is-selected {
+  border-color: #8dc2ec;
+}
+
+.landen-email-body-editor__column-label {
+  background: #dff0fd;
+  border-radius: 0 0 3px 0;
+  color: #235f8e;
+  display: none;
+  font-size: 8px;
+  left: 0;
+  padding: 1px 4px;
+  position: absolute;
+  top: 0;
+  z-index: 5;
+}
+
+.landen-email-body-editor__column.is-selected > .landen-email-body-editor__column-label {
+  display: block;
+}
+
+.landen-email-body-editor__block {
+  background: transparent;
+  border: 1px solid transparent;
+  min-height: 34px;
+  position: relative;
+  transition: border-color .12s ease, box-shadow .12s ease;
+}
+
+.landen-email-body-editor__block:hover {
+  border-color: #91c4eb;
+}
+
+.landen-email-body-editor__block.is-selected {
+  border-color: var(--landen-accent);
+  box-shadow: inset 0 0 0 1px var(--landen-accent);
+  z-index: 4;
+}
+
+.landen-email-body-editor__block.is-dragging {
+  opacity: .35;
+}
+
+.landen-email-body-editor__block-controls {
+  left: 0;
+  right: 0;
+  top: -24px;
+}
+
+.landen-email-body-editor__drag-handle {
+  cursor: grab !important;
+  font-weight: 600;
+}
+
+.landen-email-body-editor__block-content {
+  box-sizing: border-box;
+  min-height: 34px;
+}
+
+.landen-email-body-editor__insertion {
+  height: 7px;
+  margin: -3px 0;
+  position: relative;
+  z-index: 12;
+}
+
+.landen-email-body-editor__insertion::after {
+  background: var(--landen-accent);
+  border-radius: 2px;
+  content: "";
+  height: 3px;
+  left: 3px;
+  opacity: 0;
+  position: absolute;
+  right: 3px;
+  top: 2px;
+}
+
+.landen-email-body-editor__insertion.is-active::after {
+  opacity: 1;
+}
+
+.landen-email-body-editor__insertion > span {
+  display: none;
+}
+
+.landen-email-body-editor__empty-column,
+.landen-email-body-editor__empty-image {
+  align-items: center;
+  border: 1px dashed #b9c7d5;
+  color: var(--landen-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  justify-content: center;
+  margin: 8px;
+  min-height: 72px;
+  padding: 10px;
+  text-align: center;
+}
+
+.landen-email-body-editor__empty-column strong,
+.landen-email-body-editor__empty-image strong {
+  color: #465565;
+  font-size: 10px;
+}
+
+.landen-email-body-editor__empty-column small,
+.landen-email-body-editor__empty-image small {
+  font-size: 8.5px;
+}
+
+.landen-email-body-editor__rich-preview.is-left,
+.landen-email-body-editor__image-preview.is-left,
+.landen-email-body-editor__divider.is-left { text-align: left; }
+.landen-email-body-editor__rich-preview.is-center,
+.landen-email-body-editor__image-preview.is-center,
+.landen-email-body-editor__divider.is-center { text-align: center; }
+.landen-email-body-editor__rich-preview.is-right,
+.landen-email-body-editor__image-preview.is-right,
+.landen-email-body-editor__divider.is-right { text-align: right; }
+
+.landen-email-body-editor__button-shell {
+  display: inline-block;
+}
+
+.landen-email-body-editor__image-preview img {
+  height: auto;
+  max-width: 100%;
+}
+
+.landen-email-body-editor__image-preview.is-dynamic {
+  align-items: center;
+  background: #f1f7fc;
+  border: 1px dashed #94bfdf;
+  border-radius: 6px;
+  display: flex;
+  gap: 10px;
+  min-height: 72px;
+  padding: 10px;
+}
+
+.landen-email-body-editor__image-preview.is-dynamic img {
+  max-height: 70px;
+  max-width: 120px;
+  object-fit: contain;
+}
+
+.landen-email-body-editor__image-preview.is-dynamic > span:last-child {
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+}
+
+.landen-email-body-editor__image-preview.is-dynamic small {
+  color: var(--landen-muted);
+  font-size: 9px;
+}
+
+.landen-email-body-editor__image-preview.is-dynamic strong {
+  color: #164f7c;
+  font-size: 11px;
+}
+
+.landen-email-body-editor__image-preview.is-dynamic code {
+  color: #537086;
+  font-size: 8px;
+}
+
+.landen-email-body-editor__image-glyph {
+  align-items: center;
+  background: #dcecf8;
+  border-radius: 5px;
+  color: #27648f;
+  display: flex;
+  font-size: 10px;
+  font-weight: 700;
+  height: 46px;
+  justify-content: center;
+  width: 58px;
+}
+
+.landen-email-body-editor__divider hr {
+  border: 0;
+  margin: 4px 0;
+}
+
+.landen-email-body-editor__spacer {
+  align-items: center;
+  background: repeating-linear-gradient(135deg, #fafbfc, #fafbfc 6px, #f1f4f7 6px, #f1f4f7 12px);
+  color: #71808f;
+  display: flex;
+  font-size: 8px;
+  justify-content: center;
+  min-height: 10px;
+}
+
+.landen-email-body-editor__html-block {
+  background: #fbfcfe;
+  border: 1px solid #d9e1e9;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.landen-email-body-editor__html-label {
+  align-items: center;
+  background: #f0f3f6;
+  border-bottom: 1px solid #d9e1e9;
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 8px;
+}
+
+.landen-email-body-editor__html-label strong {
+  font-size: 10px;
+}
+
+.landen-email-body-editor__html-label small {
+  color: var(--landen-muted);
+  font-size: 8px;
+}
+
+.landen-email-body-editor__html-input {
+  background: #101820 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  color: #d8e5ef !important;
+  font-family: Consolas, "Courier New", monospace !important;
+  font-size: 10px !important;
+  line-height: 1.55 !important;
+  min-height: 120px !important;
+  padding: 9px !important;
+  white-space: pre-wrap !important;
+}
+
+.landen-email-body-editor__inspector-section,
+.landen-email-body-editor__inspector-group > div {
+  display: grid;
+  gap: 10px;
+}
+
+.landen-email-body-editor__inspector-group {
+  border-top: 1px solid #e5eaf0;
+  margin-top: 12px;
+  padding-top: 8px;
+}
+
+.landen-email-body-editor__inspector-group summary {
+  color: #33485d;
+  cursor: pointer;
+  font-size: 10.5px;
+  font-weight: 600;
+  margin-bottom: 9px;
+}
+
+.landen-email-body-editor__field {
+  color: #475569;
+  display: grid;
+  font-size: 9px;
+  gap: 4px;
+}
+
+.landen-email-body-editor__field > input,
+.landen-email-body-editor__field > select,
+.landen-email-body-editor__number-input input,
+.landen-email-body-editor__color-input input[type="text"] {
+  background: #fff;
+  border: 1px solid #cfd8e3;
+  border-radius: 4px;
+  box-sizing: border-box;
+  color: var(--landen-text);
+  font-size: 10px;
+  min-height: 29px;
+  padding: 5px 7px;
+  width: 100%;
+}
+
+.landen-email-body-editor__number-input,
+.landen-email-body-editor__color-input {
+  align-items: center;
+  display: flex;
+  gap: 5px;
+}
+
+.landen-email-body-editor__number-input em {
+  color: var(--landen-muted);
+  font-size: 8px;
+  font-style: normal;
+}
+
+.landen-email-body-editor__color-input input[type="color"] {
+  background: #fff;
+  border: 1px solid #cfd8e3;
+  border-radius: 4px;
+  height: 29px;
+  padding: 2px;
+  width: 34px;
+}
+
+.landen-email-body-editor__segmented {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.landen-email-body-editor__segmented button {
+  background: #fff;
+  border: 1px solid #cfd8e3;
+  color: #536273;
+  font-size: 9px;
+  padding: 5px 3px;
+}
+
+.landen-email-body-editor__segmented button:first-child { border-radius: 4px 0 0 4px; }
+.landen-email-body-editor__segmented button:last-child { border-radius: 0 4px 4px 0; }
+.landen-email-body-editor__segmented button.is-active {
+  background: var(--landen-accent-soft);
+  border-color: var(--landen-accent);
+  color: var(--landen-accent-strong);
+  font-weight: 600;
+}
+
+.landen-email-body-editor__spacing {
+  border: 0;
+  display: grid;
+  gap: 5px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+}
+
+.landen-email-body-editor__spacing legend {
+  color: #475569;
+  font-size: 9px;
+  grid-column: 1 / -1;
+  margin-bottom: 2px;
+}
+
+.landen-email-body-editor__spacing label {
+  color: var(--landen-muted);
+  display: grid;
+  font-size: 8px;
+  gap: 2px;
+}
+
+.landen-email-body-editor__spacing input {
+  border: 1px solid #cfd8e3;
+  border-radius: 4px;
+  box-sizing: border-box;
+  font-size: 9px;
+  min-width: 0;
+  padding: 4px;
+  width: 100%;
+}
+
+.landen-email-body-editor__atomic-input {
+  border: 1px solid #cfd8e3;
+  border-radius: 4px;
+  box-sizing: border-box;
+  font-size: 10px;
+  min-height: 31px;
+  padding: 5px 7px;
+  width: 100%;
+}
+
+.landen-tiptap-token-editor {
+  min-width: 0;
+}
+
+.landen-tiptap-token-editor__toolbar {
+  align-items: center;
+  background: #fff;
+  border: 1px solid #d5dee8;
+  border-radius: 5px;
+  box-shadow: 0 3px 9px rgba(28, 52, 75, .1);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-bottom: 5px;
+  padding: 3px;
+  width: fit-content;
+}
+
+.landen-tiptap-token-editor__toolbar button {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  color: #35495b;
+  font-size: 9px;
+  min-height: 23px;
+  min-width: 23px;
+  padding: 3px 5px;
+}
+
+.landen-tiptap-token-editor__toolbar button:hover,
+.landen-tiptap-token-editor__toolbar button[aria-pressed="true"] {
+  background: var(--landen-accent-soft);
+  border-color: #aed2ef;
+  color: var(--landen-accent-strong);
+}
+
+.landen-tiptap-token-editor__color {
+  align-items: center;
+  color: #526273;
+  display: flex;
+  font-size: 8px;
+  gap: 3px;
+  padding: 0 3px;
+}
+
+.landen-tiptap-token-editor__color input {
+  border: 0;
+  height: 20px;
+  padding: 0;
+  width: 21px;
+}
+
+.landen-tiptap-token-editor__content {
+  min-height: 24px;
+  outline: none;
+  overflow-wrap: anywhere;
+}
+
+.landen-tiptap-token-editor__content p,
+.landen-tiptap-token-editor__content h1,
+.landen-tiptap-token-editor__content h2,
+.landen-tiptap-token-editor__content h3,
+.landen-tiptap-token-editor__content h4,
+.landen-tiptap-token-editor__content h5,
+.landen-tiptap-token-editor__content h6 {
+  margin: 0;
+}
+
+.landen-tiptap-token-editor__content ul,
+.landen-tiptap-token-editor__content ol {
+  margin: 3px 0;
+  padding-left: 22px;
+}
+
+.landen-tiptap-token-editor__content.is-editor-empty::before,
+.landen-tiptap-token-editor__content p.is-empty:first-child::before {
+  color: #8a97a5;
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+.landen-tiptap-token-editor__content .landen-inline-dynamic-pill.ProseMirror-selectednode {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--landen-accent);
+}
+
+.landen-email-body-editor__rich-preview--button .landen-tiptap-token-editor__toolbar {
+  color: initial;
+}
+
+.landen-email-body-editor__rich-preview--button .landen-tiptap-token-editor__content {
+  color: inherit;
+  min-width: 50px;
+}
+
+.landen-email-body-editor.is-disabled {
+  opacity: .78;
+}
+
+@container (max-width: 850px) {
+  .landen-email-body-editor {
+    grid-template-columns: 140px minmax(380px, 1fr);
+  }
+
+  .landen-email-body-editor__inspector {
+    border-left: 0;
+    border-top: 1px solid #dbe3ed;
+    grid-column: 1 / -1;
+    max-height: none;
+    position: static;
+  }
+}
+
+@container (max-width: 620px) {
+  .landen-email-body-editor {
+    display: block;
+  }
+
+  .landen-email-body-editor__palette {
+    border-bottom: 1px solid #dbe3ed;
+    border-right: 0;
+  }
+
+  .landen-email-body-editor__palette-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .landen-email-body-editor__row-picker > div {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .landen-email-body-editor__inspector {
+    border-left: 0;
+    border-top: 1px solid #dbe3ed;
+  }
+}
+.landen-email-editor button,
+.landen-email-editor input {
+  font: inherit;
+}
+
+.landen-email-toolbar {
+  align-items: center;
+  border-bottom: 1px solid var(--landen-border);
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 8px 14px;
+}
+
+.landen-email-toolbar > div:first-child {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+}
+
+.landen-email-toolbar__help {
+  color: var(--landen-muted);
+  flex: 1;
+  font-size: 12px;
+  text-align: center;
+}
+
+.landen-email-status {
+  background: #f5f5f5;
+  border-radius: 10px;
+  color: var(--landen-muted);
+  font-size: 11px;
+  padding: 2px 8px;
+}
+
+.landen-email-status--dirty,
+.landen-email-status--saving {
+  background: #fff4ce;
+  color: #8a5300;
+}
+
+.landen-email-status--saved {
+  background: #dff6dd;
+  color: #107c10;
+}
+
+.landen-email-status--error {
+  background: #fde7e9;
+  color: #a4262c;
+}
+
+.landen-email-primary-button,
+.landen-email-empty-state button {
+  background: var(--landen-accent);
+  border: 1px solid var(--landen-accent);
+  border-radius: 7px;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 700;
+  padding: 8px 15px;
+}
+
+.landen-email-primary-button:disabled,
+.landen-email-empty-state button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.landen-email-warning {
+  background: #fff4ce;
+  border-bottom: 1px solid #f2c811;
+  color: #664d00;
+  font-size: 12px;
+  padding: 8px 14px;
+}
+
+.landen-email-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  width: 100%;
+}
+
+.landen-email-canvas {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.landen-email-personalize {
+  background: #fff;
+  border-left: 1px solid var(--landen-border);
+  min-height: 100%;
+  position: relative;
+}
+
+.landen-email-personalize__header {
+  align-items: flex-start;
+  border-bottom: 1px solid #e5e5e5;
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 16px 14px;
+}
+
+.landen-email-personalize h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.landen-email-personalize__header p {
+  color: var(--landen-muted);
+  font-size: 12px;
+  margin: 4px 0 0;
+}
+
+.landen-email-icon-button {
+  background: transparent;
+  border: 1px solid var(--landen-border);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 20px;
+  height: 30px;
+  line-height: 20px;
+  width: 30px;
+}
+
+.landen-email-dynamic-section {
+  padding: 16px;
+}
+
+.landen-email-dynamic-section__title {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.landen-email-token-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.landen-email-token-card {
+  border: 1px solid var(--landen-border);
+  border-radius: 4px;
+  padding: 10px;
+}
+
+.landen-email-token-card__topline {
+  align-items: center;
+  display: flex;
+  font-size: 14px;
+  gap: 7px;
+}
+
+.landen-email-token-card__type {
+  border: 1px solid #a7a7a7;
+  color: #666;
+  font-size: 8px;
+  padding: 0 2px;
+}
+
+.landen-email-token-card p {
+  color: var(--landen-accent);
+  font-size: 12px;
+  margin: 6px 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.landen-email-token-card code {
+  background: #f5f5f5;
+  display: block;
+  font-size: 11px;
+  overflow: hidden;
+  padding: 4px;
+  text-overflow: ellipsis;
+}
+
+.landen-email-token-card small {
+  color: var(--landen-muted);
+  display: block;
+  margin-top: 6px;
+}
+
+.landen-email-token-card__actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.landen-email-token-card__actions button {
+  background: none;
+  border: 0;
+  color: var(--landen-accent);
+  cursor: pointer;
+  font-size: 11px;
+  padding: 0;
+}
+
+.landen-email-empty-state {
+  background: #fafafa;
+  border: 1px dashed var(--landen-border);
+  padding: 16px;
+  text-align: center;
+}
+
+.landen-email-empty-state p {
+  color: var(--landen-muted);
+  margin: 0 0 12px;
+}
+
+.landen-email-collapsed-section {
+  border-top: 1px solid var(--landen-border);
+  color: #424242;
+  font-weight: 600;
+  padding: 16px;
+}
+
+.landen-email-dialog-backdrop {
+  align-items: flex-start;
+  background: rgba(0, 0, 0, 0.18);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  padding: 18px 10px;
+  position: absolute;
+  z-index: 10;
+}
+
+.landen-email-dialog {
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  max-height: calc(100% - 36px);
+  overflow: auto;
+  padding: 16px;
+  width: 100%;
+}
+
+.landen-email-dialog__header {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.landen-email-dialog__header button {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-size: 24px;
+}
+
+.landen-email-dialog label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.landen-email-dialog label span {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.landen-email-dialog label em {
+  color: var(--landen-muted);
+  font-style: normal;
+  font-weight: 400;
+}
+
+.landen-email-dialog input {
+  border: 1px solid #8a8886;
+  border-radius: 2px;
+  box-sizing: border-box;
+  min-height: 34px;
+  padding: 6px 8px;
+  width: 100%;
+}
+
+.landen-email-dialog input:focus {
+  border-color: var(--landen-accent);
+  box-shadow: 0 0 0 1px var(--landen-accent);
+  outline: none;
+}
+
+.landen-email-dialog label small {
+  color: var(--landen-muted);
+  display: block;
+  font-weight: 400;
+  margin-top: 5px;
+}
+
+.landen-email-dialog__error {
+  color: #a4262c;
+  font-size: 12px;
+}
+
+.landen-email-dialog__footer {
+  border-top: 1px solid #e5e5e5;
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 18px;
+  padding-top: 14px;
+}
+
+.landen-email-dialog__footer > button:not(.landen-email-primary-button) {
+  background: #fff;
+  border: 1px solid var(--landen-border);
+  border-radius: 4px;
+  cursor: pointer;
+  padding: 7px 14px;
+}
+
+.landen-activation-backdrop {
+  align-items: center;
+  background: rgba(8, 32, 58, 0.42);
+  padding: 24px;
+}
+
+.landen-activation-dialog {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100% - 48px);
+  max-width: 720px;
+  overflow: hidden;
+  padding: 0;
+}
+
+.landen-activation-dialog .landen-email-dialog__header {
+  border-bottom: 1px solid #e4e9ef;
+  margin: 0;
+  padding: 20px 22px 16px;
+}
+
+.landen-activation-dialog .landen-email-dialog__header > div {
+  align-items: flex-start;
+  display: flex;
+  gap: 12px;
+}
+
+.landen-activation-dialog .landen-email-dialog__header h2,
+.landen-activation-dialog .landen-email-dialog__header p {
+  margin: 0;
+}
+
+.landen-activation-dialog .landen-email-dialog__header h2 {
+  font-size: 19px;
+  line-height: 1.35;
+}
+
+.landen-activation-dialog .landen-email-dialog__header p {
+  color: var(--landen-muted);
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 4px;
+  max-width: 580px;
+}
+
+.landen-activation-state-icon {
+  align-items: center;
+  background: #fde7e9;
+  border-radius: 999px;
+  color: #a4262c;
+  display: inline-flex;
+  flex: 0 0 36px;
+  font-size: 11px;
+  font-weight: 800;
+  height: 36px;
+  justify-content: center;
+}
+
+.landen-activation-state-icon.is-activate {
+  background: #dff6dd;
+  color: #107c10;
+}
+
+.landen-activation-body {
+  overflow: auto;
+  padding: 18px 22px 4px;
+}
+
+.landen-activation-summary {
+  background: #f6f8fb;
+  border: 1px solid #dfe5ec;
+  border-radius: 8px;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(180px, .8fr) minmax(260px, 1.2fr);
+  margin-bottom: 16px;
+  padding: 12px 14px;
+}
+
+.landen-activation-summary > div {
+  min-width: 0;
+}
+
+.landen-activation-summary small,
+.landen-activation-summary strong {
+  display: block;
+}
+
+.landen-activation-summary small {
+  color: var(--landen-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  margin-bottom: 3px;
+  text-transform: uppercase;
+}
+
+.landen-activation-summary strong {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.landen-activation-blockers {
+  background: #fff4ce;
+  border: 1px solid #f1d36b;
+  border-radius: 8px;
+  color: #5c4510;
+  font-size: 12px;
+  margin-bottom: 16px;
+  padding: 12px 14px;
+}
+
+.landen-activation-blockers ul {
+  line-height: 1.5;
+  margin: 7px 0 0;
+  padding-left: 18px;
+}
+
+.landen-activation-recipients {
+  border: 1px solid #dfe5ec;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.landen-activation-recipients__intro {
+  background: #f8fafc;
+  border-bottom: 1px solid #e4e9ef;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 11px 14px;
+}
+
+.landen-activation-recipients__intro strong {
+  font-size: 13px;
+}
+
+.landen-activation-recipients__intro span {
+  color: var(--landen-muted);
+  font-size: 11px;
+}
+
+.landen-activation-recipient-group {
+  padding: 12px 14px;
+}
+
+.landen-activation-recipient-group + .landen-activation-recipient-group {
+  border-top: 1px solid #edf0f3;
+}
+
+.landen-activation-recipient-group__heading {
+  align-items: baseline;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.landen-activation-recipient-group__heading strong {
+  font-size: 12px;
+}
+
+.landen-activation-recipient-group__heading span,
+.landen-activation-recipient-empty {
+  color: var(--landen-muted);
+  font-size: 10px;
+}
+
+.landen-activation-recipient-empty {
+  margin: 0;
+}
+
+.landen-activation-recipient-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.landen-activation-recipient {
+  align-items: flex-start;
+  background: #fff;
+  border: 1px solid #e5e9ef;
+  border-radius: 6px;
+  display: flex;
+  gap: 9px;
+  padding: 8px 9px;
+}
+
+.landen-activation-recipient > div {
+  min-width: 0;
+}
+
+.landen-activation-recipient code,
+.landen-activation-recipient strong,
+.landen-activation-recipient small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.landen-activation-recipient code,
+.landen-activation-recipient strong {
+  color: var(--landen-text);
+  font-family: inherit;
+  font-size: 11px;
+}
+
+.landen-activation-recipient small {
+  color: var(--landen-muted);
+  font-size: 10px;
+  margin-top: 3px;
+}
+
+.landen-activation-recipient__kind {
+  background: #e8f3ff;
+  border-radius: 999px;
+  color: #075da8;
+  flex: 0 0 auto;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .03em;
+  padding: 3px 7px;
+  text-transform: uppercase;
+}
+
+.landen-activation-recipient__kind.is-dynamic {
+  background: #f0e8ff;
+  color: #5d2e9c;
+}
+
+.landen-activation-recipient__kind.is-legacy {
+  background: #fff4ce;
+  color: #704f00;
+}
+
+.landen-email-dialog label.landen-activation-acknowledgement {
+  align-items: flex-start;
+  background: #f4fbf4;
+  border: 1px solid #9fd89f;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  gap: 10px;
+  margin: 16px 0 12px;
+  padding: 12px 14px;
+}
+
+.landen-email-dialog label.landen-activation-acknowledgement.is-disabled {
+  background: #f7f7f7;
+  border-color: #d9d9d9;
+  cursor: not-allowed;
+  opacity: .7;
+}
+
+.landen-email-dialog .landen-activation-acknowledgement input {
+  flex: 0 0 auto;
+  height: 16px;
+  margin: 1px 0 0;
+  min-height: 0;
+  padding: 0;
+  width: 16px;
+}
+
+.landen-email-dialog .landen-activation-acknowledgement span {
+  margin: 0;
+}
+
+.landen-email-dialog .landen-activation-acknowledgement strong,
+.landen-email-dialog .landen-activation-acknowledgement small {
+  display: block;
+}
+
+.landen-email-dialog .landen-activation-acknowledgement strong {
+  font-size: 12px;
+}
+
+.landen-email-dialog .landen-activation-acknowledgement small {
+  font-size: 10px;
+  margin-top: 3px;
+}
+
+.landen-activation-dialog .landen-email-dialog__footer {
+  background: #fff;
+  margin: 0;
+  padding: 14px 22px 18px;
+}
+
+.landen-email-dialog__footer > .landen-email-danger-button {
+  background: #a4262c;
+  border: 1px solid #a4262c;
+  border-radius: 4px;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 700;
+  padding: 7px 14px;
+}
+
+.landen-email-dialog__footer > .landen-email-danger-button:hover:not(:disabled) {
+  background: #7f1d1d;
+  border-color: #7f1d1d;
+}
+
+.landen-email-dialog__footer > .landen-email-danger-button:disabled,
+.landen-email-dialog__footer > .landen-activate-button:disabled {
+  cursor: not-allowed;
+  opacity: .55;
+}
+
+@media (max-width: 640px) {
+  .landen-activation-backdrop {
+    padding: 8px;
+  }
+
+  .landen-activation-dialog {
+    max-height: calc(100% - 16px);
+  }
+
+  .landen-activation-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .landen-activation-recipient {
+    flex-direction: column;
+  }
+}
+
+.landen-email-editor--disabled .landen-email-canvas {
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .landen-email-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .landen-email-personalize {
+    border-left: 0;
+    border-top: 1px solid var(--landen-border);
+  }
+
+  .landen-email-toolbar__help {
+    display: none;
+  }
+}
+
+/* Customer Insights-style trigger, recipient, and Dataverse path authoring. */
+.landen-email-tabs {
+  align-items: center;
+  display: flex;
+  gap: 2px;
+}
+
+.landen-email-tabs button {
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: var(--landen-muted);
+  cursor: pointer;
+  font-size: 12px;
+  padding: 9px 12px;
+}
+
+.landen-email-tabs button.active {
+  border-bottom-color: var(--landen-accent);
+  color: var(--landen-text);
+  font-weight: 600;
+}
+
+.landen-settings-workspace {
+  display: grid;
+  grid-template-columns: minmax(420px, 1fr) 360px;
+  width: 100%;
+}
+
+.landen-communication-settings {
+  background: #fafafa;
+  box-sizing: border-box;
+  overflow: auto;
+  padding: 18px;
+}
+
+.landen-settings-section {
+  background: #fff;
+  border: 1px solid var(--landen-border);
+  border-radius: 6px;
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+
+.landen-settings-section__heading {
+  align-items: center;
+  border-bottom: 1px solid #ededed;
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 14px;
+}
+
+.landen-settings-section__heading > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.landen-settings-section__heading strong {
+  font-size: 14px;
+}
+
+.landen-settings-section__heading small,
+.landen-setting-control small {
+  color: var(--landen-muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.landen-switch {
+  align-items: center;
+  display: flex;
+  font-size: 11px;
+  gap: 6px;
+}
+
+.landen-setting-value {
+  align-items: center;
+  background: #fff;
+  border: 0;
+  border-bottom: 1px solid #ededed;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 14px;
+  text-align: left;
+  width: 100%;
+}
+
+.landen-setting-value:last-child {
+  border-bottom: 0;
+}
+
+.landen-setting-value > span:first-child {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.landen-setting-value small,
+.landen-recipient-setting small {
+  color: var(--landen-muted);
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+.landen-setting-value strong,
+.landen-recipient-setting strong {
+  font-size: 12px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.landen-setting-value em {
+  color: var(--landen-muted);
+  font-size: 10px;
+  font-style: normal;
+}
+
+.landen-setting-value:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.landen-setting-control {
+  box-sizing: border-box;
+  display: block;
+  padding: 10px 14px;
+}
+
+.landen-setting-control > span {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.landen-setting-control input,
+.landen-setting-control select {
+  background: #fff;
+  border: 1px solid #8a8886;
+  border-radius: 2px;
+  box-sizing: border-box;
+  min-height: 34px;
+  padding: 6px 8px;
+  width: 100%;
+}
+
+.landen-inline-tokens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 0 14px 8px;
+}
+
+.landen-inline-tokens button,
+.landen-recipient-setting__top button {
+  background: #fff;
+  border: 1px solid var(--landen-border);
+  border-radius: 12px;
+  color: var(--landen-accent);
+  cursor: pointer;
+  font-size: 10px;
+  padding: 3px 8px;
+}
+
+.landen-recipient-setting {
+  border-top: 1px solid #ededed;
+  padding: 10px 14px;
+}
+
+.landen-recipient-setting__top {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.landen-recipient-setting__top > span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.landen-recipient-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.landen-recipient-chips > span {
+  align-items: center;
+  background: #f3f2f1;
+  border-radius: 12px;
+  display: inline-flex;
+  font-size: 10px;
+  gap: 5px;
+  max-width: 100%;
+  padding: 3px 7px;
+}
+
+.landen-recipient-chips button {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+}
+
+.landen-path-picker-backdrop {
+  align-items: stretch;
+  justify-content: flex-end;
+  padding: 0;
+  position: fixed;
+}
+
+.landen-path-picker {
+  border-radius: 0;
+  box-shadow: -8px 0 24px rgba(0,0,0,.18);
+  max-height: 100%;
+  overflow: hidden;
+  padding: 0;
+  width: min(430px, 96vw);
+}
+
+.landen-path-picker__header {
+  margin: 0;
+  min-height: 68px;
+  padding: 12px 16px;
+}
+
+.landen-path-picker__header h2 {
+  font-size: 16px;
+  margin: 0 0 6px;
+}
+
+.landen-path-picker__crumbs {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.landen-path-picker__crumbs button {
+  background: transparent;
+  border: 0;
+  color: var(--landen-accent);
+  cursor: pointer;
+  font-size: 11px;
+  padding: 0;
+}
+
+.landen-path-picker__search {
+  align-items: center;
+  border-bottom: 1px solid var(--landen-border);
+  display: flex;
+  gap: 8px;
+  padding: 8px 16px;
+}
+
+.landen-path-picker__search input {
+  border: 0;
+  box-shadow: none;
+  font-size: 12px;
+  min-height: 30px;
+  outline: 0;
+  width: 100%;
+}
+
+.landen-path-picker__body {
+  max-height: calc(100vh - 130px);
+  overflow: auto;
+  padding: 6px 10px 16px;
+}
+
+.landen-path-picker__loading {
+  color: var(--landen-muted);
+  padding: 24px 16px;
+}
+
+.landen-path-picker__group h3 {
+  color: var(--landen-muted);
+  font-size: 10px;
+  font-weight: 600;
+  margin: 12px 8px 5px;
+  text-transform: uppercase;
+}
+
+.landen-path-picker__row,
+.landen-path-picker__use-record {
+  align-items: center;
+  background: #fff;
+  border: 0;
+  border-radius: 3px;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: flex;
+  gap: 9px;
+  min-height: 44px;
+  padding: 7px 8px;
+  text-align: left;
+  width: 100%;
+}
+
+.landen-path-picker__row:hover,
+.landen-path-picker__use-record:hover,
+.landen-path-picker__row--selected {
+  background: #f3f2f1;
+}
+
+.landen-path-picker__row-text,
+.landen-path-picker__use-record > span:nth-child(2) {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.landen-path-picker__row-text strong,
+.landen-path-picker__use-record strong {
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.landen-path-picker__row-text small,
+.landen-path-picker__use-record small {
+  color: var(--landen-muted);
+  font-size: 10px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.landen-path-picker__field-icon {
+  border: 1px solid #8a8886;
+  color: #605e5c;
+  font-size: 8px;
+  padding: 0 2px;
+}
+
+.landen-path-picker__relationship-icon,
+.landen-path-picker__icon {
+  color: #605e5c;
+  font-size: 14px;
+  width: 18px;
+}
+
+.landen-path-picker__chevron {
+  color: #8a8886;
+  font-size: 18px;
+}
+
+.landen-path-picker__row--disabled {
+  cursor: default;
+  opacity: .55;
+}
+
+.landen-path-picker__use-record {
+  border-bottom: 1px solid #ededed;
+  margin-bottom: 5px;
+}
+
+.landen-field-checkbox {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  padding: 7px 8px;
+}
+
+.landen-field-checkbox > span {
+  display: flex;
+  flex-direction: column;
+}
+
+.landen-field-checkbox strong {
+  font-size: 12px;
+}
+
+.landen-field-checkbox small {
+  color: var(--landen-muted);
+  font-size: 10px;
+}
+
+.landen-path-summary-button {
+  align-items: center;
+  background: #fff;
+  border: 1px solid #8a8886;
+  border-radius: 2px;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  min-height: 36px;
+  padding: 6px 8px;
+  text-align: left;
+  width: 100%;
+}
+
+.landen-path-summary-button strong {
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.landen-email-empty-state--panel {
+  margin: 12px;
+}
+
+@media (max-width: 1000px) {
+  .landen-settings-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .landen-email-tabs {
+    margin-left: auto;
+  }
+}
+
+/* Feature 1: trigger-first gated authoring and compose headers above the template. */
+.landen-email-tabs button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.landen-email-toolbar__step {
+  color: var(--landen-muted);
+  font-size: 12px;
+  min-width: 92px;
+  text-align: right;
+}
+
+.landen-email-loading {
+  align-items: center;
+  background: #fafafa;
+  color: var(--landen-muted);
+  display: flex;
+  justify-content: center;
+  padding: 40px;
+}
+
+.landen-email-workspace--hidden {
+  display: none;
+}
+
+.landen-email-compose {
+  background: #f7f7f7;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.landen-compose-headers {
+  background: #fff;
+  border-bottom: 1px solid var(--landen-border);
+  padding: 12px 16px 14px;
+}
+
+.landen-compose-field {
+  display: grid;
+  gap: 4px;
+  grid-template-columns: 58px minmax(0, 1fr);
+  margin-bottom: 9px;
+  position: relative;
+}
+
+.landen-compose-field:last-child {
+  margin-bottom: 0;
+}
+
+.landen-compose-field > label {
+  align-self: center;
+  color: #424242;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.landen-compose-field__input-row {
+  display: flex;
+  gap: 7px;
+  min-width: 0;
+}
+
+.landen-compose-field__input-row input {
+  background: #fff;
+  border: 1px solid #8a8886;
+  border-radius: 3px;
+  box-sizing: border-box;
+  flex: 1;
+  min-height: 34px;
+  min-width: 0;
+  padding: 6px 9px;
+}
+
+.landen-compose-field__input-row input:focus {
+  border-color: var(--landen-accent);
+  box-shadow: 0 0 0 1px var(--landen-accent);
+  outline: none;
+}
+
+.landen-compose-field > small {
+  color: var(--landen-muted);
+  font-size: 10px;
+  grid-column: 2;
+}
+
+.landen-dynamic-insert-button {
+  background: #fff;
+  border: 1px solid var(--landen-border);
+  border-radius: 3px;
+  color: var(--landen-accent);
+  cursor: pointer;
+  flex: 0 0 auto;
+  font-size: 11px;
+  padding: 6px 10px;
+}
+
+.landen-dynamic-insert-button:disabled {
+  color: var(--landen-muted);
+  cursor: default;
+  opacity: 0.55;
+}
+
+.landen-compose-token-menu {
+  background: #fff;
+  border: 1px solid var(--landen-border);
+  border-radius: 4px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  grid-column: 2;
+  max-height: 220px;
+  overflow: auto;
+  padding: 5px;
+  position: relative;
+  z-index: 4;
+}
+
+.landen-compose-token-menu > button {
+  align-items: center;
+  background: #fff;
+  border: 0;
+  border-radius: 3px;
+  cursor: pointer;
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  padding: 8px;
+  text-align: left;
+  width: 100%;
+}
+
+.landen-compose-token-menu > button:hover {
+  background: #f3f2f1;
+}
+
+.landen-compose-token-menu span {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.landen-compose-token-menu code {
+  color: var(--landen-accent);
+  font-size: 10px;
+}
+
+.landen-trigger-setup {
+  box-sizing: border-box;
+  margin: 0 auto;
+  max-width: 720px;
+  padding: 54px 28px 32px;
+}
+
+.landen-trigger-setup__intro {
+  margin-bottom: 24px;
+}
+
+.landen-step-eyebrow {
+  color: var(--landen-accent);
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 7px;
+}
+
+.landen-trigger-setup__intro h2 {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.landen-trigger-setup__intro p {
+  color: var(--landen-muted);
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+  max-width: 620px;
+}
+
+.landen-trigger-card {
+  background: #fff;
+  border: 1px solid var(--landen-border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.landen-trigger-table {
+  align-items: center;
+  background: #fff;
+  border: 0;
+  border-bottom: 1px solid #ededed;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  padding: 16px 18px;
+  text-align: left;
+  width: 100%;
+}
+
+.landen-trigger-table:hover:not(:disabled) {
+  background: #fafafa;
+}
+
+.landen-trigger-table > span:first-child {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.landen-trigger-table small,
+.landen-trigger-table em {
+  color: var(--landen-muted);
+  font-size: 10px;
+  font-style: normal;
+}
+
+.landen-trigger-table strong {
+  font-size: 14px;
+  margin: 3px 0;
+}
+
+.landen-trigger-table__chevron {
+  color: #8a8886;
+  font-size: 22px;
+}
+
+.landen-trigger-event {
+  border: 0;
+  margin: 0;
+  padding: 16px 18px 18px;
+}
+
+.landen-trigger-event legend {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 0 0 9px;
+}
+
+.landen-trigger-event-option {
+  align-items: flex-start;
+  border: 1px solid var(--landen-border);
+  border-radius: 5px;
+  cursor: pointer;
+  display: flex;
+  gap: 10px;
+  margin-bottom: 8px;
+  padding: 12px;
+}
+
+.landen-trigger-event-option:last-child {
+  margin-bottom: 0;
+}
+
+.landen-trigger-event-option.selected {
+  border-color: var(--landen-accent);
+  box-shadow: inset 0 0 0 1px var(--landen-accent);
+}
+
+.landen-trigger-event-option input {
+  margin-top: 2px;
+}
+
+.landen-trigger-event-option > span {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.landen-trigger-event-option strong {
+  font-size: 12px;
+}
+
+.landen-trigger-event-option small {
+  color: var(--landen-muted);
+  font-size: 11px;
+}
+
+.landen-trigger-setup__footer {
+  align-items: center;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  margin-top: 16px;
+}
+
+.landen-trigger-setup__footer > span {
+  color: var(--landen-muted);
+  font-size: 11px;
+}
+
+.landen-trigger-empty {
+  color: var(--landen-muted);
+  font-size: 12px;
+  padding: 24px 10px;
+  text-align: center;
+}
+
+@media (max-width: 720px) {
+  .landen-email-toolbar {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .landen-email-toolbar__step {
+    display: none;
+  }
+
+  .landen-compose-field {
+    grid-template-columns: 1fr;
+  }
+
+  .landen-compose-field > small,
+  .landen-compose-token-menu {
+    grid-column: 1;
+  }
+
+  .landen-compose-field__input-row {
+    flex-direction: column;
+  }
+
+  .landen-trigger-setup {
+    padding: 28px 16px;
+  }
+
+  .landen-trigger-setup__footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
+
+/* Feature 2: end-user friendly dynamic values, drag/drop, and configuration navigation. */
+.landen-compose-field__input-row--dynamic {
+  align-items: stretch;
+  position: relative;
+}
+
+.landen-dynamic-text-editor {
+  align-items: center;
+  background: #fff;
+  border: 1px solid #8a8886;
+  border-radius: 3px;
+  box-sizing: border-box;
+  display: block;
+  flex: 1;
+  font-size: 12px;
+  line-height: 22px;
+  min-height: 36px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: 6px 9px;
+  white-space: pre-wrap;
+}
+
+.landen-dynamic-text-editor:focus {
+  border-color: var(--landen-accent);
+  box-shadow: 0 0 0 1px var(--landen-accent);
+  outline: none;
+}
+
+.landen-dynamic-text-editor:empty::before {
+  color: #8a8886;
+  content: attr(data-placeholder);
+  pointer-events: none;
+}
+
+.landen-dynamic-text-editor--dragover {
+  background: #f0f7fd;
+  border-color: var(--landen-accent);
+  box-shadow: inset 0 0 0 1px var(--landen-accent);
+}
+
+.landen-dynamic-text-editor--disabled {
+  background: #f3f2f1;
+  color: var(--landen-muted);
+}
+
+.landen-inline-dynamic-pill {
+  background: #e8f3fc;
+  border: 1px solid #b7d7f0;
+  border-radius: 3px;
+  color: #0f548c;
+  cursor: grab;
+  display: inline-block;
+  font-family: inherit;
+  font-size: 1em;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  margin: 0;
+  max-width: min(18em, 70%);
+  overflow: hidden;
+  padding: 0 clamp(4px, .28em, 8px);
+  text-overflow: ellipsis;
+  vertical-align: baseline;
+  white-space: nowrap;
+}
+
+.landen-inline-dynamic-pill:active {
+  cursor: grabbing;
+}
+
+.landen-inline-dynamic-pill--unknown {
+  background: #f3f2f1;
+  border-color: #d1d1d1;
+  color: #616161;
+}
+
+.landen-compose-field__input-row--dynamic .landen-compose-token-menu {
+  left: 0;
+  max-height: 250px;
+  position: absolute;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 7;
+}
+
+.landen-compose-token-menu > button {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.landen-compose-token-menu > button small {
+  color: var(--landen-muted);
+  font-size: 10px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.landen-dynamic-panel-header {
+  min-height: 72px;
+}
+
+.landen-dynamic-panel-tabs {
+  border-bottom: 1px solid var(--landen-border);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 0 12px;
+}
+
+.landen-dynamic-panel-tabs button {
+  background: #fff;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: var(--landen-muted);
+  cursor: pointer;
+  font-size: 12px;
+  padding: 11px 8px 9px;
+}
+
+.landen-dynamic-panel-tabs button.active {
+  border-bottom-color: var(--landen-accent);
+  color: var(--landen-text);
+  font-weight: 600;
+}
+
+.landen-dynamic-values-page,
+.landen-dynamic-config-page {
+  padding: 14px;
+}
+
+.landen-dynamic-values-page__intro {
+  margin-bottom: 12px;
+}
+
+.landen-dynamic-values-page__intro strong {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 3px;
+}
+
+.landen-dynamic-values-page__intro p {
+  color: var(--landen-muted);
+  font-size: 11px;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.landen-dynamic-value-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.landen-dynamic-value-card {
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--landen-border);
+  border-radius: 5px;
+  cursor: grab;
+  display: flex;
+  gap: 9px;
+  min-height: 52px;
+  padding: 8px 9px;
+  user-select: none;
+}
+
+.landen-dynamic-value-card:hover {
+  background: #fafafa;
+  border-color: #a7c8e5;
+}
+
+.landen-dynamic-value-card:active {
+  cursor: grabbing;
+}
+
+.landen-dynamic-value-card__grip {
+  color: #8a8886;
+  font-size: 16px;
+}
+
+.landen-dynamic-value-card__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.landen-dynamic-value-card__content strong {
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.landen-dynamic-value-card__content small {
+  color: var(--landen-muted);
+  font-size: 10px;
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.landen-dynamic-value-card__type {
+  background: #f3f2f1;
+  border-radius: 10px;
+  color: var(--landen-muted);
+  font-size: 9px;
+  padding: 2px 6px;
+}
+
+.landen-dynamic-value-card__actions {
+  align-items: flex-end;
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.landen-dynamic-value-card__actions > button {
+  background: #fff;
+  border: 1px solid var(--landen-accent);
+  border-radius: 4px;
+  color: var(--landen-accent-dark);
+  cursor: pointer;
+  font: 600 11px/1 "Segoe UI", sans-serif;
+  padding: 5px 9px;
+}
+
+.landen-dynamic-value-card__actions > button:hover:not(:disabled) {
+  background: #eff6fc;
+}
+
+.landen-dynamic-value-card__actions > button:focus-visible {
+  outline: 2px solid var(--landen-accent);
+  outline-offset: 2px;
+}
+
+.landen-dynamic-value-card__actions > button:disabled {
+  cursor: default;
+  opacity: .5;
+}
+
+.landen-dynamic-config-page__heading {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.landen-dynamic-config-page__heading > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.landen-dynamic-config-page__heading strong {
+  font-size: 12px;
+}
+
+.landen-dynamic-config-page__heading small {
+  color: var(--landen-muted);
+  font-size: 10px;
+}
+
+.landen-dynamic-config-page__heading .landen-email-primary-button {
+  font-size: 11px;
+  padding: 6px 10px;
+}
+
+.landen-dynamic-config-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.landen-dynamic-config-row {
+  border: 1px solid var(--landen-border);
+  border-radius: 5px;
+  padding: 10px;
+}
+
+.landen-dynamic-config-row > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.landen-dynamic-config-row strong {
+  font-size: 12px;
+}
+
+.landen-dynamic-config-row small,
+.landen-dynamic-config-row em {
+  color: var(--landen-muted);
+  font-size: 10px;
+  font-style: normal;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.landen-dynamic-config-row__actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.landen-dynamic-config-row__actions button {
+  background: transparent;
+  border: 0;
+  color: var(--landen-accent);
+  cursor: pointer;
+  font-size: 10px;
+  padding: 0;
+}
+
+.landen-dynamic-config-row__actions button:disabled {
+  color: var(--landen-muted);
+  cursor: default;
+}
+
+.landen-email-canvas--dynamic-drop {
+  position: relative;
+}
+
+.landen-email-canvas-drop-hint {
+  align-items: center;
+  background: rgba(232, 243, 252, .92);
+  border: 2px dashed #0f6cbd;
+  border-radius: 6px;
+  color: #0f548c;
+  display: flex;
+  font-size: 11px;
+  font-weight: 600;
+  inset: 0;
+  justify-content: center;
+  padding: 24px;
+  pointer-events: auto;
+  position: absolute;
+  text-align: center;
+  z-index: 8;
+}
+
+.landen-email-canvas--dynamic-drop.is-dragging {
+  box-shadow: inset 0 0 0 2px #9cc8ec;
+}
+
+@media (max-width: 720px) {
+  .landen-compose-field__input-row--dynamic {
+    flex-direction: column;
+  }
+
+  .landen-compose-field__input-row--dynamic .landen-compose-token-menu {
+    left: 0;
+    right: 0;
+    top: calc(100% + 4px);
+  }
+}
+
+/* Feature 2.5: dynamic image authoring */
+.landen-value-type-picker {
+  border: 0;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 1fr 1fr;
+  margin: 0;
+  padding: 0;
+}
+
+.landen-value-type-picker legend {
+  font-size: 12px;
+  font-weight: 600;
+  grid-column: 1 / -1;
+  margin-bottom: 2px;
+}
+
+.landen-value-type-picker button {
+  align-items: flex-start;
+  background: #fff;
+  border: 1px solid var(--landen-border);
+  border-radius: 5px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px;
+  text-align: left;
+}
+
+.landen-value-type-picker button.active {
+  background: #eef6fc;
+  border-color: #0f6cbd;
+  box-shadow: inset 0 0 0 1px #0f6cbd;
+}
+
+.landen-value-type-picker button strong { font-size: 12px; }
+.landen-value-type-picker button small { color: var(--landen-muted); font-size: 10px; line-height: 1.35; }
+
+.landen-image-format-note {
+  background: #f7f9fb;
+  border: 1px solid var(--landen-border);
+  border-radius: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+}
+
+.landen-image-format-note strong { font-size: 11px; }
+.landen-image-format-note span { color: var(--landen-muted); font-size: 10px; }
+
+.landen-dynamic-value-card--image { cursor: default; }
+.landen-dynamic-value-card--image:hover { border-color: var(--landen-border); }
+.landen-dynamic-value-card__content em { color: var(--landen-muted); font-size: 9px; font-style: normal; margin-top: 3px; }
+
+.landen-image-picker-backdrop { z-index: 30; }
+.landen-image-picker { max-width: 700px; width: min(700px, calc(100vw - 32px)); }
+.landen-image-picker__subtitle { color: var(--landen-muted); font-size: 11px; margin: 3px 0 0; }
+
+.landen-image-picker__tabs {
+  border-bottom: 1px solid var(--landen-border);
+  display: flex;
+  gap: 2px;
+  padding: 0 16px;
+}
+
+.landen-image-picker__tabs button {
+  background: #fff;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 10px 13px 8px;
+}
+
+.landen-image-picker__tabs button.active {
+  border-bottom-color: var(--landen-accent);
+  color: var(--landen-accent);
+  font-weight: 600;
+}
+
+.landen-image-picker__body { padding: 16px; }
+.landen-image-upload-target {
+  align-items: center;
+  background: #fafafa;
+  border: 1px dashed #a7a7a7;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  justify-content: center;
+  min-height: 150px;
+  padding: 20px;
+  text-align: center;
+}
+.landen-image-upload-target strong { font-size: 13px; }
+.landen-image-upload-target span { color: var(--landen-muted); font-size: 10px; }
+.landen-image-upload-target input { margin-top: 8px; max-width: 100%; }
+
+.landen-image-picker__preview {
+  align-items: center;
+  border: 1px solid var(--landen-border);
+  border-radius: 5px;
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 10px;
+}
+.landen-image-picker__preview img { background: #f6f6f6; max-height: 140px; max-width: 220px; object-fit: contain; }
+.landen-image-picker__preview div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.landen-image-picker__preview strong { font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.landen-image-picker__preview small { color: var(--landen-muted); font-size: 10px; }
+
+.landen-image-picker__url label { display: flex; flex-direction: column; gap: 5px; }
+.landen-image-picker__url label > span { font-size: 11px; font-weight: 600; }
+.landen-image-picker__url input { border: 1px solid var(--landen-border); border-radius: 3px; font-size: 12px; padding: 8px; }
+.landen-image-picker__url label small { color: var(--landen-muted); font-size: 10px; }
+
+.landen-image-picker__dynamic-intro strong { font-size: 12px; }
+.landen-image-picker__dynamic-intro p { color: var(--landen-muted); font-size: 10px; margin: 3px 0 12px; }
+.landen-image-picker__dynamic-list { display: flex; flex-direction: column; gap: 7px; }
+.landen-image-picker__dynamic-list > button {
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--landen-border);
+  border-radius: 5px;
+  cursor: pointer;
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+  text-align: left;
+  width: 100%;
+}
+.landen-image-picker__dynamic-list > button:hover { background: #fafafa; border-color: #a7c8e5; }
+.landen-image-picker__dynamic-list > button > span:nth-child(2) { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
+.landen-image-picker__dynamic-list strong { font-size: 12px; }
+.landen-image-picker__dynamic-list small,
+.landen-image-picker__dynamic-list em { color: var(--landen-muted); font-size: 10px; font-style: normal; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.landen-image-picker__dynamic-icon { color: var(--landen-accent); font-size: 20px; }
+
+@media (max-width: 600px) {
+  .landen-value-type-picker { grid-template-columns: 1fr; }
+  .landen-image-picker__preview { align-items: flex-start; flex-direction: column; }
+  .landen-image-picker__preview img { max-width: 100%; }
+}
+
+/* Feature 3: conditional values and related-item aggregation */
+.landen-value-type-picker--four {
+  grid-template-columns: 1fr 1fr;
+}
+
+.landen-dynamic-definition-dialog {
+  max-width: 720px;
+}
+
+.landen-condition-builder,
+.landen-related-items-builder {
+  background: #f8fafc;
+  border: 1px solid var(--landen-border);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+}
+
+.landen-condition-builder label,
+.landen-related-items-builder label,
+.landen-related-join-options label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.landen-condition-builder label > span,
+.landen-related-items-builder label > span,
+.landen-related-join-options label > span {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.landen-condition-builder input,
+.landen-condition-builder select,
+.landen-related-items-builder input,
+.landen-related-items-builder select {
+  background: #fff;
+  border: 1px solid var(--landen-border);
+  border-radius: 3px;
+  font-size: 12px;
+  min-height: 34px;
+  padding: 6px 8px;
+  width: 100%;
+}
+
+.landen-condition-preview {
+  align-items: center;
+  background: #fff;
+  border: 1px dashed var(--landen-border);
+  border-radius: 5px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 10px;
+}
+
+.landen-condition-preview small {
+  color: var(--landen-muted);
+  font-size: 9px;
+  text-transform: uppercase;
+  width: 100%;
+}
+
+.landen-condition-preview strong {
+  background: #e8f3fc;
+  border-radius: 10px;
+  color: #0f6cbd;
+  font-size: 10px;
+  padding: 2px 7px;
+}
+
+.landen-related-join-options {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.landen-check-row {
+  align-items: center !important;
+  flex-direction: row !important;
+  justify-content: flex-start;
+  padding-top: 20px;
+  white-space: nowrap;
+}
+
+.landen-check-row input {
+  min-height: 0 !important;
+  width: auto !important;
+}
+
+.landen-check-row span {
+  font-weight: 400 !important;
+}
+
+.landen-related-items-picker {
+  max-width: 760px;
+}
+
+.landen-dynamic-value-card--condition .landen-dynamic-value-card__grip,
+.landen-dynamic-value-card--relatedItems .landen-dynamic-value-card__grip {
+  color: var(--landen-accent);
+}
+
+.landen-dynamic-value-card--condition {
+  border-left: 3px solid #7f56d9;
+}
+
+.landen-dynamic-value-card--relatedItems {
+  border-left: 3px solid #0f6cbd;
+}
+
+@media (max-width: 600px) {
+  .landen-value-type-picker--four { grid-template-columns: 1fr; }
+  .landen-related-join-options { grid-template-columns: 1fr; }
+  .landen-check-row { padding-top: 0; }
+}
+
+/* Feature 4: unified dynamic-content drag/drop */
+.landen-dynamic-value-card--image {
+  cursor: grab;
+}
+
+.landen-dynamic-value-card--image:hover {
+  border-color: #a7c8e5;
+}
+
+.landen-image-picker-backdrop {
+  /* Keep Dynamic content visible while choosing an image so authors can drag a
+     configured Image card directly into the source panel. */
+  right: 330px;
+}
+
+.landen-image-picker__dynamic-drop {
+  align-items: center;
+  background: #f7fbff;
+  border: 2px dashed #9cc8ec;
+  border-radius: 6px;
+  display: flex;
+  gap: 12px;
+  margin: 0 0 14px;
+  min-height: 96px;
+  padding: 14px;
+  transition: background 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.landen-image-picker__dynamic-drop.is-dragover {
+  background: #e8f3fc;
+  border-color: var(--landen-accent);
+  box-shadow: inset 0 0 0 1px var(--landen-accent);
+}
+
+.landen-image-picker__dynamic-drop-icon {
+  color: var(--landen-accent);
+  font-size: 30px;
+  line-height: 1;
+}
+
+.landen-image-picker__dynamic-drop > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.landen-image-picker__dynamic-drop strong {
+  font-size: 12px;
+}
+
+.landen-image-picker__dynamic-drop p,
+.landen-image-picker__dynamic-drop small {
+  color: var(--landen-muted);
+  font-size: 10px;
+  margin: 0;
+}
+
+.landen-image-picker__or {
+  align-items: center;
+  color: var(--landen-muted);
+  display: flex;
+  font-size: 10px;
+  gap: 8px;
+  margin: 2px 0 10px;
+  text-transform: uppercase;
+}
+
+.landen-image-picker__or::before,
+.landen-image-picker__or::after {
+  background: var(--landen-border);
+  content: "";
+  flex: 1;
+  height: 1px;
+}
+
+.landen-email-canvas-drop-hint--image {
+  background: #f3ecff;
+  border-color: #c7a7e6;
+  color: #5c2d91;
+}
+
+@media (max-width: 900px) {
+  .landen-image-picker-backdrop {
+    right: 0;
+  }
+}
+
+/* Feature 5: UX polish and guided authoring */
+.landen-email-editor select,
+.landen-email-editor textarea {
+  font: inherit;
+}
+
+.landen-email-workspace {
+  grid-template-columns: minmax(0, 1fr) 360px;
+}
+
+.landen-email-tabs button {
+  align-items: center;
+  display: inline-flex;
+  gap: 6px;
+}
+
+.landen-email-tab-check {
+  align-items: center;
+  background: #f3f2f1;
+  border-radius: 50%;
+  color: var(--landen-muted);
+  display: inline-flex;
+  font-size: 9px;
+  font-weight: 700;
+  height: 18px;
+  justify-content: center;
+  width: 18px;
+}
+
+.landen-email-tabs button.active .landen-email-tab-check {
+  background: #e8f3fc;
+  color: var(--landen-accent);
+}
+
+.landen-email-context-bar {
+  align-items: center;
+  background: #f8fafc;
+  border-bottom: 1px solid var(--landen-border);
+  display: flex;
+  justify-content: space-between;
+  min-height: 42px;
+  padding: 7px 14px;
+}
+
+.landen-email-context-bar > span {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.landen-email-context-bar small {
+  color: var(--landen-muted);
+  font-size: 9px;
+  text-transform: uppercase;
+}
+
+.landen-email-context-bar strong {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.landen-email-context-bar button {
+  background: transparent;
+  border: 0;
+  color: var(--landen-accent);
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 7px;
+}
+
+.landen-email-context-bar button:disabled {
+  color: var(--landen-muted);
+  cursor: default;
+}
+
+.landen-compose-headers {
+  padding: 10px 16px 12px;
+}
+
+.landen-compose-headers__intro {
+  align-items: flex-start;
+  border-bottom: 1px solid #eeeeee;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  margin: -2px 0 10px;
+  padding: 0 0 9px;
+}
+
+.landen-compose-headers__intro > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.landen-compose-headers__intro strong {
+  font-size: 12px;
+}
+
+.landen-compose-headers__intro small {
+  color: var(--landen-muted);
+  font-size: 10px;
+}
+
+.landen-compose-headers__intro > span {
+  background: #f3f2f1;
+  border-radius: 10px;
+  color: var(--landen-muted);
+  font-size: 9px;
+  padding: 3px 7px;
+  white-space: nowrap;
+}
+
+.landen-field-optional {
+  color: var(--landen-muted);
+  font-size: 9px;
+  font-weight: 400;
+  margin-left: 4px;
+}
+
+.landen-dynamic-insert-button {
+  align-items: center;
+  display: inline-flex;
+  gap: 3px;
+  font-weight: 600;
+}
+
+.landen-compose-token-menu__search,
+.landen-dynamic-search {
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--landen-border);
+  border-radius: 4px;
+  display: flex;
+  gap: 6px;
+  padding: 0 8px;
+}
+
+.landen-compose-token-menu__search {
+  margin-bottom: 5px;
+}
+
+.landen-compose-token-menu__search span,
+.landen-dynamic-search span {
+  color: var(--landen-muted);
+  font-size: 13px;
+}
+
+.landen-compose-token-menu__search input,
+.landen-dynamic-search input {
+  background: transparent;
+  border: 0;
+  flex: 1;
+  font-size: 11px;
+  min-height: 32px;
+  min-width: 0;
+  outline: none;
+}
+
+.landen-compose-token-menu__empty,
+.landen-dynamic-no-results {
+  color: var(--landen-muted);
+  font-size: 11px;
+  padding: 16px 10px;
+  text-align: center;
+}
+
+.landen-dynamic-no-results {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.landen-dynamic-panel-header {
+  align-items: center;
+  min-height: 66px;
+  padding: 14px 14px 11px;
+}
+
+.landen-dynamic-panel-header h2 {
+  font-size: 16px;
+}
+
+.landen-dynamic-panel-header p {
+  font-size: 10px;
+}
+
+.landen-dynamic-new-button:disabled {
+  cursor: default;
+  opacity: .45;
+}
+
+.landen-dynamic-panel-tabs {
+  padding: 0 10px;
+}
+
+.landen-dynamic-panel-tabs button {
+  font-size: 11px;
+}
+
+.landen-dynamic-use-help {
+  align-items: flex-start;
+  background: #f7fbff;
+  border: 1px solid #c7e0f4;
+  border-radius: 5px;
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 9px 10px;
+}
+
+.landen-dynamic-use-help > span {
+  color: var(--landen-accent);
+  font-size: 16px;
+  line-height: 1;
+}
+
+.landen-dynamic-use-help p {
+  color: var(--landen-muted);
+  font-size: 10px;
+  line-height: 1.35;
+  margin: 0;
+}
+
+.landen-dynamic-use-help strong {
+  color: var(--landen-text);
+}
+
+.landen-dynamic-tools {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: minmax(0, 1fr) 106px;
+  margin-bottom: 10px;
+}
+
+.landen-dynamic-tools select {
+  background: #fff;
+  border: 1px solid var(--landen-border);
+  border-radius: 4px;
+  color: var(--landen-text);
+  font-size: 10px;
+  min-width: 0;
+  padding: 0 6px;
+}
+
+.landen-dynamic-search--manage {
+  margin-bottom: 10px;
+}
+
+.landen-dynamic-value-card {
+  border-radius: 6px;
+  min-height: 56px;
+  padding: 9px 10px;
+  transition: background 100ms ease, border-color 100ms ease, box-shadow 100ms ease;
+}
+
+.landen-dynamic-value-card:hover {
+  background: #f8fbfe;
+  border-color: #86b7df;
+  box-shadow: 0 1px 2px rgba(0,0,0,.04);
+}
+
+.landen-dynamic-value-card--image {
+  cursor: grab;
+}
+
+.landen-dynamic-value-card--image:hover {
+  border-color: #86b7df;
+}
+
+.landen-dynamic-value-card__grip {
+  align-items: center;
+  background: #f5f5f5;
+  border-radius: 4px;
+  display: flex;
+  flex: 0 0 30px;
+  height: 30px;
+  justify-content: center;
+}
+
+.landen-dynamic-value-card__type {
+  background: #f5f5f5;
+  font-size: 8px;
+  white-space: nowrap;
+}
+
+.landen-dynamic-onboarding {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.landen-dynamic-onboarding > strong {
+  font-size: 12px;
+}
+
+.landen-dynamic-onboarding > p {
+  color: var(--landen-muted);
+  font-size: 10px;
+  line-height: 1.4;
+  margin: 0 0 6px;
+}
+
+.landen-dynamic-quick-types {
+  display: grid;
+  gap: 7px;
+  grid-template-columns: 1fr;
+}
+
+.landen-dynamic-quick-types > button {
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--landen-border);
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  gap: 9px;
+  padding: 9px;
+  text-align: left;
+}
+
+.landen-dynamic-quick-types > button:hover:not(:disabled) {
+  background: #f8fbfe;
+  border-color: #86b7df;
+}
+
+.landen-dynamic-quick-types > button:disabled {
+  cursor: default;
+  opacity: .5;
+}
+
+.landen-dynamic-quick-types > button > span:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.landen-dynamic-quick-types strong {
+  font-size: 11px;
+}
+
+.landen-dynamic-quick-types small {
+  color: var(--landen-muted);
+  font-size: 9px;
+  line-height: 1.3;
+}
+
+.landen-quick-type-icon {
+  align-items: center;
+  background: #eef6fc;
+  border-radius: 5px;
+  color: var(--landen-accent);
+  display: flex;
+  flex: 0 0 32px;
+  height: 32px;
+  justify-content: center;
+}
+
+.landen-dialog-subtitle {
+  color: var(--landen-muted);
+  font-size: 10px;
+  margin: 3px 0 0;
+}
+
+.landen-kind-choice-page,
+.landen-dynamic-definition-body {
+  padding: 14px 16px 0;
+}
+
+.landen-kind-choice-grid {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 1fr 1fr;
+}
+
+.landen-kind-choice-grid > button {
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--landen-border);
+  border-radius: 7px;
+  cursor: pointer;
+  display: grid;
+  gap: 9px;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  padding: 12px;
+  text-align: left;
+}
+
+.landen-kind-choice-grid > button:hover {
+  background: #f8fbfe;
+  border-color: #86b7df;
+}
+
+.landen-kind-choice-grid > button > span:nth-child(2) {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.landen-kind-choice-grid strong {
+  font-size: 12px;
+}
+
+.landen-kind-choice-grid small {
+  color: var(--landen-muted);
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.landen-kind-choice-icon,
+.landen-selected-kind-summary__icon {
+  align-items: center;
+  background: #eef6fc;
+  border-radius: 6px;
+  color: var(--landen-accent);
+  display: flex;
+  height: 36px;
+  justify-content: center;
+  width: 36px;
+}
+
+.landen-kind-choice-chevron {
+  color: var(--landen-muted);
+  font-size: 20px;
+}
+
+.landen-selected-kind-summary {
+  align-items: center;
+  background: #f8fafc;
+  border: 1px solid var(--landen-border);
+  border-radius: 6px;
+  display: grid;
+  gap: 9px;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  margin-bottom: 13px;
+  padding: 9px;
+}
+
+.landen-selected-kind-summary > span:nth-child(2) {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.landen-selected-kind-summary strong {
+  font-size: 11px;
+}
+
+.landen-selected-kind-summary small {
+  color: var(--landen-muted);
+  font-size: 9px;
+}
+
+.landen-selected-kind-summary button {
+  background: transparent;
+  border: 0;
+  color: var(--landen-accent);
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.landen-definition-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+
+.landen-definition-field > span,
+.landen-definition-advanced label > span {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.landen-definition-field > small,
+.landen-definition-advanced label > small {
+  color: var(--landen-muted);
+  font-size: 9px;
+}
+
+.landen-definition-field > input,
+.landen-definition-advanced input,
+.landen-definition-advanced select {
+  border: 1px solid var(--landen-border);
+  border-radius: 4px;
+  font-size: 11px;
+  min-height: 34px;
+  padding: 6px 8px;
+}
+
+.landen-path-summary-button > span:first-child {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.landen-path-summary-button small {
+  color: var(--landen-muted);
+  font-size: 9px;
+  font-weight: 400;
+}
+
+.landen-condition-builder--sentence,
+.landen-related-items-builder {
+  margin-bottom: 12px;
+}
+
+.landen-condition-sentence {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 11px;
+  gap: 5px;
+}
+
+.landen-condition-sentence strong {
+  background: #e8f3fc;
+  border-radius: 10px;
+  color: #0f548c;
+  padding: 3px 8px;
+}
+
+.landen-definition-advanced {
+  border-top: 1px solid #eeeeee;
+  margin: 2px 0 0;
+  padding: 10px 0 0;
+}
+
+.landen-definition-advanced summary {
+  color: var(--landen-accent);
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 600;
+  margin-bottom: 9px;
+}
+
+.landen-definition-advanced > div {
+  background: #f8fafc;
+  border: 1px solid var(--landen-border);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+}
+
+.landen-definition-advanced label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.landen-email-canvas-drop-hint {
+  box-shadow: 0 2px 6px rgba(0,0,0,.08);
+  max-width: none;
+  text-align: center;
+}
+
+.landen-image-picker-backdrop {
+  right: 360px;
+}
+
+@media (max-width: 900px) {
+  .landen-email-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .landen-email-context-bar {
+    padding: 7px 10px;
+  }
+
+  .landen-image-picker-backdrop {
+    right: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .landen-kind-choice-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .landen-dynamic-tools {
+    grid-template-columns: 1fr;
+  }
+
+  .landen-compose-headers__intro {
+    flex-direction: column;
+  }
+}
+
+/* Feature 6: guided test-send workflow. */
+.landen-email-toolbar__actions {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+}
+
+.landen-email-secondary-button {
+  background: #fff;
+  border: 1px solid var(--landen-border);
+  border-radius: 4px;
+  color: var(--landen-text);
+  cursor: pointer;
+  font-weight: 600;
+  padding: 7px 14px;
+}
+
+.landen-email-secondary-button:hover:not(:disabled) {
+  background: #f5f5f5;
+  border-color: #a7a7a7;
+}
+
+.landen-email-secondary-button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.landen-test-send-backdrop {
+  align-items: center;
+  position: absolute;
+  z-index: 50;
+}
+
+.landen-test-send-dialog {
+  max-height: min(760px, calc(100% - 28px));
+  max-width: 650px;
+  padding: 0;
+  width: min(650px, calc(100% - 24px));
+}
+
+.landen-test-send-dialog .landen-email-dialog__header {
+  align-items: flex-start;
+  border-bottom: 1px solid #e5e5e5;
+  margin: 0;
+  padding: 18px 20px 14px;
+}
+
+.landen-test-send-dialog .landen-email-dialog__header > div {
+  min-width: 0;
+}
+
+.landen-test-send-dialog .landen-email-dialog__header h2 {
+  font-size: 18px;
+  margin: 0;
+}
+
+.landen-test-send-dialog .landen-email-dialog__header p {
+  color: var(--landen-muted);
+  font-size: 12px;
+  line-height: 1.45;
+  margin: 4px 28px 0 0;
+}
+
+.landen-test-send-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 18px 20px 2px;
+}
+
+.landen-test-send-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.landen-test-send-section__heading {
+  align-items: flex-start;
+  display: flex;
+  gap: 10px;
+}
+
+.landen-test-send-section__heading > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.landen-test-send-section__heading strong {
+  font-size: 13px;
+}
+
+.landen-test-send-section__heading small {
+  color: var(--landen-muted);
+  font-size: 11px;
+}
+
+.landen-test-send-step {
+  align-items: center;
+  background: #e8f3fc;
+  border-radius: 50%;
+  color: var(--landen-accent);
+  display: inline-flex;
+  flex: 0 0 24px;
+  font-size: 11px;
+  font-weight: 700;
+  height: 24px;
+  justify-content: center;
+}
+
+.landen-test-send-search,
+.landen-test-send-email {
+  margin: 0 !important;
+}
+
+.landen-test-send-search > span,
+.landen-test-send-email > span {
+  font-size: 11px;
+}
+
+.landen-test-send-records {
+  border: 1px solid var(--landen-border);
+  border-radius: 4px;
+  max-height: 210px;
+  overflow: auto;
+}
+
+.landen-test-send-record {
+  align-items: center;
+  border-bottom: 1px solid #eeeeee;
+  cursor: pointer;
+  display: flex !important;
+  gap: 9px;
+  margin: 0 !important;
+  min-height: 42px;
+  padding: 7px 10px;
+}
+
+.landen-test-send-record:last-child {
+  border-bottom: 0;
+}
+
+.landen-test-send-record:hover {
+  background: #fafafa;
+}
+
+.landen-test-send-record.selected {
+  background: #eef6fc;
+}
+
+.landen-test-send-record input {
+  flex: 0 0 auto;
+  min-height: auto;
+  padding: 0;
+  width: auto;
+}
+
+.landen-test-send-record > span {
+  font-size: 12px;
+  font-weight: 500;
+  margin: 0 !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.landen-test-send-empty {
+  color: var(--landen-muted);
+  font-size: 12px;
+  padding: 18px;
+  text-align: center;
+}
+
+.landen-test-send-field-error {
+  color: #a4262c !important;
+}
+
+.landen-test-send-progress {
+  align-items: center;
+  background: #f5f9fd;
+  border: 1px solid #c7e0f4;
+  border-radius: 4px;
+  display: flex;
+  gap: 10px;
+  padding: 11px 12px;
+}
+
+.landen-test-send-progress > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.landen-test-send-progress strong {
+  font-size: 12px;
+}
+
+.landen-test-send-progress small {
+  color: var(--landen-muted);
+  font-size: 10px;
+}
+
+.landen-test-send-spinner {
+  animation: landen-test-send-spin 0.9s linear infinite;
+  border: 2px solid #c7e0f4;
+  border-radius: 50%;
+  border-top-color: var(--landen-accent);
+  display: inline-block;
+  height: 18px;
+  width: 18px;
+}
+
+@keyframes landen-test-send-spin {
+  to { transform: rotate(360deg); }
+}
+
+.landen-test-send-result {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  padding: 46px 24px 34px;
+  text-align: center;
+}
+
+.landen-test-send-result__icon {
+  align-items: center;
+  background: #dff6dd;
+  border-radius: 50%;
+  color: #107c10;
+  display: inline-flex;
+  font-size: 22px;
+  font-weight: 700;
+  height: 44px;
+  justify-content: center;
+  width: 44px;
+}
+
+.landen-test-send-result h3 {
+  font-size: 18px;
+  margin: 12px 0 5px;
+}
+
+.landen-test-send-result p {
+  color: var(--landen-muted);
+  font-size: 12px;
+  margin: 0;
+}
+
+.landen-test-send-result small {
+  color: var(--landen-muted);
+  margin-top: 10px;
+}
+
+.landen-test-send-dialog .landen-email-dialog__footer {
+  margin: 16px 20px 0;
+  padding: 14px 0 18px;
+}
+
+@media (max-width: 700px) {
+  .landen-email-toolbar__actions {
+    gap: 5px;
+  }
+
+  .landen-email-toolbar__actions button {
+    padding-left: 9px;
+    padding-right: 9px;
+  }
+
+  .landen-test-send-dialog {
+    max-height: calc(100% - 16px);
+    width: calc(100% - 12px);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Shipping UX — model-driven app theme alignment
+   -------------------------------------------------------------------------- */
+
+.landen-email-editor {
+  border-top: 3px solid var(--landen-accent);
+}
+
+.landen-email-editor button,
+.landen-email-editor input,
+.landen-email-editor select,
+.landen-email-editor textarea,
+.landen-email-editor [contenteditable="true"] {
+  outline-color: var(--landen-accent);
+}
+
+.landen-email-editor button:focus-visible,
+.landen-email-editor input:focus-visible,
+.landen-email-editor select:focus-visible,
+.landen-email-editor textarea:focus-visible,
+.landen-email-editor [contenteditable="true"]:focus-visible {
+  box-shadow: 0 0 0 3px var(--landen-accent-soft);
+  outline: 2px solid var(--landen-accent);
+  outline-offset: 1px;
+}
+
+.landen-email-toolbar {
+  background: #fff;
+  border-bottom-color: #e4e9f0;
+  box-shadow: 0 2px 10px var(--landen-shadow);
+  min-height: 64px;
+  padding: 9px 18px;
+  position: sticky;
+  top: 0;
+  z-index: 6;
+}
+
+.landen-email-toolbar__identity {
+  align-items: center !important;
+  display: flex !important;
+  gap: 10px !important;
+  min-width: 190px;
+}
+
+
+.landen-email-toolbar__identity > div {
+  align-items: flex-start !important;
+  display: flex !important;
+  flex-direction: column;
+  gap: 2px !important;
+}
+
+.landen-email-toolbar__identity strong {
+  color: var(--landen-text);
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+.landen-email-toolbar__status-line {
+  align-items: center;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.landen-email-lifecycle {
+  background: #edf0f4;
+  border: 1px solid #d9dfe6;
+  border-radius: 9px;
+  color: #48586a;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: .035em;
+  line-height: 1;
+  padding: 3px 6px;
+  text-transform: uppercase;
+}
+
+.landen-email-lifecycle.is-active {
+  background: #e2f5e8;
+  border-color: #b9dfc6;
+  color: #205c36;
+}
+
+.landen-email-status {
+  background: transparent;
+  border-radius: 0;
+  font-size: 10.5px;
+  padding: 0;
+}
+
+.landen-email-status--saved {
+  background: transparent;
+  color: #37624b;
+}
+
+.landen-email-status--dirty,
+.landen-email-status--saving {
+  background: transparent;
+  color: #7b5b16;
+}
+
+.landen-email-status--error {
+  background: transparent;
+  color: #a4262c;
+}
+
+.landen-email-tabs {
+  background: var(--landen-soft);
+  border: 1px solid #e6ebf2;
+  border-radius: 10px;
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+}
+
+.landen-email-tabs button {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
+  color: #4f5d70;
+  cursor: pointer;
+  display: flex;
+  gap: 7px;
+  min-width: 116px;
+  padding: 6px 9px;
+  text-align: left;
+}
+
+.landen-email-tabs button > span:last-child {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.landen-email-tabs button strong {
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.landen-email-tabs button small {
+  color: #7c8796;
+  font-size: 9.5px;
+  margin-top: 3px;
+}
+
+.landen-email-tabs button.active {
+  background: #fff;
+  box-shadow: 0 1px 4px var(--landen-shadow);
+  color: var(--landen-text);
+}
+
+.landen-email-tabs button.active small {
+  color: var(--landen-muted);
+}
+
+.landen-email-tabs button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.landen-email-tab-check {
+  align-items: center;
+  background: #e5eaf0;
+  border-radius: 50%;
+  color: #617087;
+  display: inline-flex;
+  flex: 0 0 22px;
+  font-size: 10px;
+  font-weight: 800;
+  height: 22px;
+  justify-content: center;
+}
+
+.landen-email-tabs button.active .landen-email-tab-check,
+.landen-email-tabs button:not(:disabled) .landen-email-tab-check {
+  background: var(--landen-accent-soft);
+  color: var(--landen-accent-strong);
+}
+
+.landen-email-toolbar__actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  min-width: 190px;
+}
+
+.landen-test-send-button {
+  min-width: 104px;
+}
+
+.landen-email-context-bar {
+  align-items: center;
+  background: #fbfcfe;
+  border-bottom: 1px solid #e6ebf2;
+  display: flex;
+  gap: 9px;
+  padding: 8px 18px;
+}
+
+.landen-email-context-bar__icon {
+  align-items: center;
+  background: var(--landen-accent-soft);
+  border-radius: 50%;
+  color: var(--landen-accent-strong);
+  display: inline-flex;
+  font-size: 12px;
+  height: 24px;
+  justify-content: center;
+  width: 24px;
+}
+
+.landen-email-context-bar > span:nth-child(2) {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.landen-email-context-bar small {
+  color: var(--landen-muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+.landen-email-context-bar strong {
+  color: var(--landen-text);
+  font-size: 12px;
+}
+
+.landen-email-context-bar button {
+  background: transparent;
+  border: 0;
+  color: var(--landen-accent-strong);
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.landen-email-workspace {
+  background: var(--landen-soft);
+  grid-template-columns: minmax(0, 1fr) 350px;
+}
+
+.landen-email-compose {
+  background: #fff;
+  min-width: 0;
+}
+
+.landen-compose-headers {
+  border-bottom: 1px solid #e8edf3;
+  padding: 16px 18px 14px;
+}
+
+.landen-legacy-recipient-warning {
+  align-items: center;
+  background: #fff7e6;
+  border: 1px solid #e7c978;
+  border-left: 4px solid #c68b00;
+  border-radius: 6px;
+  color: #58420c;
+  display: flex;
+  gap: 14px;
+  justify-content: space-between;
+  margin: 0 0 12px;
+  padding: 10px 12px;
+}
+
+.landen-legacy-recipient-warning > div {
+  min-width: 0;
+}
+
+.landen-legacy-recipient-warning strong {
+  color: #463400;
+  display: block;
+  font-size: 11.5px;
+}
+
+.landen-legacy-recipient-warning p {
+  font-size: 10.5px;
+  line-height: 1.45;
+  margin: 3px 0 0;
+}
+
+.landen-legacy-recipient-warning button {
+  background: #fff;
+  border: 1px solid #b58a22;
+  border-radius: 5px;
+  color: #6a4c00;
+  cursor: pointer;
+  flex: 0 0 auto;
+  font-size: 10.5px;
+  font-weight: 650;
+  min-height: 30px;
+  padding: 5px 9px;
+}
+
+.landen-legacy-recipient-warning button:hover:not(:disabled) {
+  background: #fffaf0;
+}
+
+.landen-legacy-recipient-warning button:focus-visible {
+  outline: 2px solid var(--landen-accent);
+  outline-offset: 2px;
+}
+
+.landen-legacy-recipient-warning button:disabled {
+  cursor: default;
+  opacity: .55;
+}
+
+.landen-compose-headers__intro > div {
+  align-items: center;
+  display: flex;
+  gap: 9px;
+}
+
+.landen-compose-section-number {
+  align-items: center;
+  background: var(--landen-accent-soft);
+  border-radius: 6px;
+  color: var(--landen-accent-strong);
+  display: inline-flex;
+  flex: 0 0 auto;
+  font-size: 10px;
+  font-weight: 800;
+  height: 25px;
+  justify-content: center;
+  letter-spacing: .03em;
+  min-width: 29px;
+  padding: 0 6px;
+}
+
+.landen-compose-headers__intro > div > span:last-child,
+.landen-email-body-heading > div > span:last-child {
+  display: flex;
+  flex-direction: column;
+}
+
+.landen-compose-headers__intro strong,
+.landen-email-body-heading strong {
+  color: var(--landen-text);
+  font-size: 14px;
+}
+
+.landen-compose-headers__intro small,
+.landen-email-body-heading small {
+  color: var(--landen-muted);
+  font-size: 10.5px;
+  margin-top: 2px;
+}
+
+.landen-compose-readiness {
+  align-items: center;
+  background: #fff9e8;
+  border-bottom: 1px solid #f0e4bd;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  padding: 9px 18px;
+}
+
+.landen-compose-readiness.is-ready {
+  background: #f1faf5;
+  border-bottom-color: #d6eadf;
+}
+
+.landen-compose-readiness > div:first-child {
+  align-items: center;
+  display: flex;
+  gap: 9px;
+}
+
+.landen-compose-readiness__icon {
+  align-items: center;
+  background: #fff0bf;
+  border-radius: 50%;
+  color: #865f00;
+  display: inline-flex;
+  flex: 0 0 24px;
+  font-size: 11px;
+  font-weight: 800;
+  height: 24px;
+  justify-content: center;
+}
+
+.landen-compose-readiness.is-ready .landen-compose-readiness__icon {
+  background: #dff2e6;
+  color: #2f6a48;
+}
+
+.landen-compose-readiness > div:first-child > span:last-child {
+  display: flex;
+  flex-direction: column;
+}
+
+.landen-compose-readiness strong {
+  color: var(--landen-text);
+  font-size: 11.5px;
+}
+
+.landen-compose-readiness small {
+  color: var(--landen-muted);
+  font-size: 10px;
+  margin-top: 1px;
+}
+
+.landen-compose-readiness__checks {
+  display: flex;
+  gap: 8px;
+}
+
+.landen-compose-readiness__checks span {
+  background: rgba(255,255,255,.72);
+  border: 1px solid #e0d6b8;
+  border-radius: 14px;
+  color: #7c6840;
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 4px 8px;
+}
+
+.landen-compose-readiness__checks span.done {
+  border-color: #cde3d5;
+  color: #3c7152;
+}
+
+.landen-email-body-heading {
+  align-items: center;
+  border-bottom: 1px solid #eef1f5;
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 18px;
+}
+
+.landen-email-body-heading > div {
+  align-items: center;
+  display: flex;
+  gap: 9px;
+}
+
+.landen-email-body-heading > span:last-child {
+  background: var(--landen-soft);
+  border: 1px solid #e3e8ef;
+  border-radius: 12px;
+  color: var(--landen-muted);
+  font-size: 9.5px;
+  padding: 4px 8px;
+}
+
+.landen-email-personalize {
+  background: #fff;
+  border-left-color: #e2e8f0;
+}
+
+.landen-email-personalize__header {
+  padding: 17px 16px 13px;
+}
+
+.landen-email-personalize h2 {
+  color: var(--landen-text);
+  font-size: 17px;
+}
+
+.landen-dynamic-panel-tabs {
+  background: #f8fafc;
+  padding: 7px 10px;
+}
+
+.landen-dynamic-panel-tabs button {
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+.landen-dynamic-value-card {
+  border-color: #dbe3ed;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(8,45,97,.04);
+  transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+
+.landen-dynamic-value-card:hover {
+  border-color: #9ec7f4;
+  box-shadow: 0 4px 12px rgba(8,45,97,.08);
+  transform: translateY(-1px);
+}
+
+.landen-dynamic-use-help {
+  background: var(--landen-accent-soft);
+  border-color: #c9e5ff;
+  color: #204e82;
+}
+
+.landen-email-dialog {
+  border: 1px solid rgba(8,45,97,.10);
+  border-radius: 10px;
+  box-shadow: 0 18px 50px var(--landen-shadow);
+}
+
+.landen-email-dialog__header h2 {
+  color: var(--landen-text);
+}
+
+.landen-trigger-setup {
+  background: linear-gradient(180deg, #fbfdff 0, #fff 240px);
+}
+
+.landen-trigger-setup__intro h2 {
+  color: var(--landen-text);
+}
+
+.landen-step-eyebrow {
+  color: var(--landen-accent-strong);
+  letter-spacing: .08em;
+}
+
+.landen-trigger-card {
+  border-color: #dce4ee;
+  border-radius: 10px;
+  box-shadow: 0 5px 18px rgba(8,45,97,.05);
+}
+
+.landen-trigger-save-first {
+  align-items: flex-start;
+  background: var(--landen-accent-soft);
+  border: 1px solid #c8e4ff;
+  border-radius: 9px;
+  display: flex;
+  gap: 10px;
+  margin: 0 auto 14px;
+  max-width: 760px;
+  padding: 11px 13px;
+}
+
+.landen-trigger-save-first > span {
+  align-items: center;
+  background: var(--landen-accent);
+  border-radius: 50%;
+  color: #fff;
+  display: inline-flex;
+  flex: 0 0 24px;
+  font-size: 10px;
+  font-weight: 800;
+  height: 24px;
+  justify-content: center;
+}
+
+.landen-trigger-save-first strong {
+  color: var(--landen-text);
+  font-size: 11.5px;
+}
+
+.landen-trigger-save-first p {
+  color: #49627d;
+  font-size: 10.5px;
+  margin: 2px 0 0;
+}
+
+.landen-trigger-change-dialog {
+  max-width: 520px;
+}
+
+.landen-trigger-change-dialog__body {
+  color: var(--landen-muted);
+  font-size: 12px;
+  padding: 12px 2px 4px;
+}
+
+.landen-trigger-change-summary {
+  align-items: center;
+  background: var(--landen-soft);
+  border: 1px solid #e4e9f0;
+  border-radius: 8px;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 1fr auto 1fr;
+  margin-bottom: 12px;
+  padding: 10px;
+}
+
+.landen-trigger-change-summary span:not(:nth-child(2)) {
+  display: flex;
+  flex-direction: column;
+}
+
+.landen-trigger-change-summary small {
+  color: var(--landen-muted);
+  font-size: 9px;
+  text-transform: uppercase;
+}
+
+.landen-trigger-change-summary strong {
+  color: var(--landen-text);
+  margin-top: 2px;
+}
+
+.landen-test-send-safety {
+  align-items: center;
+  background: #f1faf5;
+  border: 1px solid #d0e9db;
+  border-radius: 8px;
+  display: flex;
+  gap: 9px;
+  padding: 9px 11px;
+}
+
+.landen-test-send-safety > span {
+  align-items: center;
+  background: #dff2e6;
+  border-radius: 50%;
+  color: #2f6a48;
+  display: inline-flex;
+  flex: 0 0 24px;
+  font-weight: 800;
+  height: 24px;
+  justify-content: center;
+}
+
+.landen-test-send-safety > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.landen-test-send-safety strong {
+  color: #295f42;
+  font-size: 11px;
+}
+
+.landen-test-send-safety small {
+  color: #557664;
+  font-size: 10px;
+  margin-top: 1px;
+}
+
+.landen-email-primary-button:hover:not(:disabled),
+.landen-email-empty-state button:hover:not(:disabled) {
+  background: var(--landen-accent-strong);
+  border-color: var(--landen-accent-strong);
+}
+
+@media (max-width: 1080px) {
+  .landen-email-toolbar {
+    align-items: stretch;
+    flex-wrap: wrap;
+  }
+
+  .landen-email-toolbar__identity,
+  .landen-email-toolbar__actions {
+    min-width: 0;
+  }
+
+  .landen-email-tabs {
+    order: 3;
+    width: 100%;
+  }
+
+  .landen-email-tabs button {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .landen-email-tabs button small,
+  .landen-compose-readiness__checks,
+  .landen-email-body-heading > span:last-child {
+    display: none;
+  }
+
+  .landen-email-tabs button {
+    justify-content: center;
+  }
+
+  .landen-legacy-recipient-warning {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .landen-compose-readiness {
+    align-items: flex-start;
+  }
+}
+
+
+
+/* Shipping UX: clear, branded destructive confirmation for personalized values. */
+.landen-value-delete-dialog {
+  max-width: 480px;
+}
+
+.landen-value-delete-dialog__body {
+  color: var(--landen-muted);
+  line-height: 1.5;
+  padding: 4px 20px 18px;
+}
+
+.landen-email-danger-button {
+  background: #a4262c;
+  border: 1px solid #a4262c;
+  border-radius: 6px;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 700;
+  padding: 8px 14px;
+}
+
+.landen-email-danger-button:hover:not(:disabled) {
+  background: #7a1d22;
+  border-color: #7a1d22;
+}
+
+.landen-email-danger-button:focus-visible {
+  outline: 3px solid var(--landen-accent-soft);
+  outline-offset: 2px;
+}
+
+/* Dynamic personalization drop fallback. Unlayer runs in a cross-origin iframe;
+   when iframe-side custom JS is unavailable, this host overlay accepts the drag
+   and applies it to the most recently selected compatible Unlayer content block. */
+.landen-email-canvas-drop-fallback {
+  align-items: center;
+  background: rgba(255,255,255,.72);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  position: absolute;
+  z-index: 20;
+}
+
+.landen-email-canvas-drop-fallback > div {
+  background: #fff;
+  border: 2px dashed #0f6cbd;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.14);
+  color: #0f548c;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 420px;
+  padding: 16px 20px;
+  pointer-events: none;
+  text-align: center;
+}
+
+.landen-email-canvas-drop-fallback.no-target > div {
+  border-color: #a19f9d;
+  color: #424242;
+}
+
+.landen-email-canvas-drop-fallback strong {
+  font-size: 14px;
+}
+
+.landen-email-canvas-drop-fallback span {
+  font-size: 12px;
+  font-weight: 400;
+}
+
+/* ========================================================================== */
+/* Authoring UX refresh — visual only.                                        */
+/*                                                                            */
+/* The delivery model/renderer is intentionally untouched. These rules make  */
+/* the local authoring surface feel like a spacious design studio while       */
+/* preserving the exact saved design and {{dts_*}} runtime output contract.   */
+/* ========================================================================== */
+.landen-email-editor {
+  --landen-ui-radius: 4px;
+  --landen-ui-radius-small: 3px;
+  --landen-ui-radius-panel: 6px;
+  --landen-ui-border: #d8e1eb;
+  --landen-ui-border-strong: #bccbda;
+  --landen-ui-surface-subtle: #f7f9fb;
+  --landen-ui-surface-hover: #f1f6fb;
+  --landen-ui-text-subtle: #6b7785;
+  --landen-ui-focus: rgba(15, 108, 189, .18);
+}
+
+/* Give the editor proper working-room at desktop widths. */
+.landen-email-body-editor {
+  background: #f2f5f8;
+  grid-template-columns: 204px minmax(500px, 1fr) 292px;
+  min-height: 660px;
+}
+
+.landen-email-body-editor__palette,
+.landen-email-body-editor__inspector {
+  background: #fbfcfd;
+}
+
+.landen-email-body-editor__palette {
+  border-right-color: var(--landen-ui-border);
+  padding: 20px 14px 24px;
+}
+
+.landen-email-body-editor__inspector {
+  border-left-color: var(--landen-ui-border);
+  max-height: min(860px, calc(100vh - 120px));
+  padding: 20px 16px 30px;
+  scrollbar-gutter: stable;
+}
+
+.landen-email-body-editor__palette header,
+.landen-email-body-editor__inspector > header {
+  margin-bottom: 18px;
+}
+
+.landen-email-body-editor__palette h3,
+.landen-email-body-editor__inspector h3,
+.landen-email-body-editor__row-picker h4 {
+  font-size: 15px;
+  line-height: 1.3;
+  margin: 4px 0 3px;
+}
+
+.landen-email-body-editor__palette header p,
+.landen-email-body-editor__inspector header p,
+.landen-email-body-editor__row-picker p {
+  color: var(--landen-ui-text-subtle);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.landen-email-body-editor__eyebrow {
+  font-size: 9px;
+  letter-spacing: .12em;
+}
+
+/* Content palette: larger hit areas, clearer hierarchy, consistent geometry. */
+.landen-email-body-editor__palette-grid {
+  gap: 8px;
+}
+
+.landen-email-body-editor__palette-item {
+  background: #fff;
+  border-color: var(--landen-ui-border);
+  border-radius: var(--landen-ui-radius);
+  gap: 2px 9px;
+  grid-template-columns: 31px minmax(0, 1fr);
+  min-height: 47px;
+  padding: 8px 9px;
+  transition: background-color .12s ease, border-color .12s ease, box-shadow .12s ease, transform .12s ease;
+}
+
+.landen-email-body-editor__palette-item:hover {
+  background: var(--landen-ui-surface-hover);
+  border-color: #9bc3e6;
+  box-shadow: 0 2px 7px rgba(25, 52, 78, .07);
+  transform: translateY(-1px);
+}
+
+.landen-email-body-editor__palette-item:active {
+  transform: translateY(0);
+}
+
+.landen-email-body-editor__palette-item > span {
+  background: #eef5fb;
+  border: 1px solid #d8e9f6;
+  border-radius: var(--landen-ui-radius-small);
+  font-size: 9px;
+  height: 30px;
+  width: 30px;
+}
+
+.landen-email-body-editor__palette-item strong {
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+.landen-email-body-editor__palette-item small {
+  font-size: 9.5px;
+  line-height: 1.3;
+}
+
+.landen-email-body-editor__row-picker {
+  border-top-color: var(--landen-ui-border);
+  margin-top: 20px;
+  padding-top: 17px;
+}
+
+.landen-email-body-editor__row-picker > div {
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.landen-email-body-editor__row-picker button {
+  border-color: var(--landen-ui-border);
+  border-radius: var(--landen-ui-radius);
+  font-size: 11px;
+  min-height: 34px;
+  padding: 7px 8px;
+  transition: background-color .12s ease, border-color .12s ease;
+}
+
+.landen-email-body-editor__row-picker button:hover {
+  background: var(--landen-ui-surface-hover);
+  border-color: #a8c9e5;
+}
+
+.landen-email-body-editor__row-picker button > span {
+  height: 17px;
+  width: 34px;
+}
+
+.landen-email-body-editor__row-picker button i {
+  border-radius: 1px;
+}
+
+/* Workspace chrome. Keep the email itself at its true configured width. */
+.landen-email-body-editor__stage {
+  background: #edf1f5;
+}
+
+.landen-email-body-editor__stage-toolbar {
+  background: rgba(255, 255, 255, .97);
+  border-bottom-color: var(--landen-ui-border);
+  min-height: 58px;
+  padding: 10px 18px;
+  position: sticky;
+  top: 0;
+  z-index: 18;
+}
+
+.landen-email-body-editor__stage-toolbar strong {
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+.landen-email-body-editor__stage-toolbar small {
+  font-size: 10px;
+  margin-top: 2px;
+}
+
+.landen-email-body-editor__stage-toolbar > span {
+  background: #f5f8fb;
+  border: 1px solid #dce5ee;
+  border-radius: var(--landen-ui-radius-small);
+  color: #647383;
+  font-size: 10px;
+  padding: 5px 7px;
+}
+
+.landen-email-body-editor__canvas {
+  min-height: 602px;
+  padding: 38px 32px 82px;
+}
+
+.landen-email-body-editor__canvas > div {
+  border-radius: var(--landen-ui-radius);
+  box-shadow: 0 14px 38px rgba(25, 45, 70, .14), 0 0 0 1px rgba(112, 132, 154, .10);
+  min-height: 380px;
+}
+
+/* Selection and drag affordances: visible without making the email feel boxed-in. */
+.landen-email-body-editor__row {
+  transition: box-shadow .12s ease, border-color .12s ease;
+}
+
+.landen-email-body-editor__row:hover {
+  border-color: #a9cde9;
+  box-shadow: inset 0 0 0 1px rgba(15, 108, 189, .05);
+}
+
+.landen-email-body-editor__row-controls,
+.landen-email-body-editor__block-controls {
+  background: #ffffff;
+  border-color: #b8cce0;
+  border-radius: var(--landen-ui-radius-small);
+  box-shadow: 0 4px 12px rgba(24, 48, 72, .10);
+  color: #40576c;
+  font-size: 10px;
+  min-height: 27px;
+  padding: 4px 6px;
+}
+
+.landen-email-body-editor__row-controls {
+  top: -31px;
+}
+
+.landen-email-body-editor__block-controls {
+  left: 4px;
+  right: 4px;
+  top: -31px;
+}
+
+.landen-email-body-editor__row-controls > div,
+.landen-email-body-editor__block-controls > div {
+  gap: 4px;
+}
+
+.landen-email-body-editor__row-controls button,
+.landen-email-body-editor__block-controls button {
+  background: #fff;
+  border-color: #d0dbe5;
+  border-radius: var(--landen-ui-radius-small);
+  color: #3f566b;
+  font-size: 9.5px;
+  min-height: 20px;
+  padding: 2px 5px;
+}
+
+.landen-email-body-editor__row-controls button:hover,
+.landen-email-body-editor__block-controls button:hover {
+  background: #eef5fb;
+  border-color: #9ec4e5;
+  color: #174f7b;
+}
+
+.landen-email-body-editor__block {
+  transition: border-color .12s ease, box-shadow .12s ease, background-color .12s ease;
+}
+
+.landen-email-body-editor__block:hover {
+  border-color: #9fc8e8;
+}
+
+.landen-email-body-editor__block.is-selected {
+  border-color: #3a86c6;
+  box-shadow: inset 0 0 0 1px #3a86c6, 0 0 0 3px rgba(15, 108, 189, .08);
+}
+
+.landen-email-body-editor__column.is-selected {
+  border-color: #7fb8e3;
+  background-image: linear-gradient(rgba(15, 108, 189, .018), rgba(15, 108, 189, .018));
+}
+
+.landen-email-body-editor__column-label {
+  background: #e8f3fc;
+  border: 1px solid #c0dcf1;
+  border-left: 0;
+  border-radius: 0 0 var(--landen-ui-radius-small) 0;
+  font-size: 9px;
+  padding: 2px 5px;
+}
+
+.landen-email-body-editor__insertion {
+  height: 11px;
+  margin: -5px 0;
+}
+
+.landen-email-body-editor__insertion::after {
+  border-radius: 1px;
+  height: 3px;
+  left: 6px;
+  right: 6px;
+  top: 4px;
+}
+
+.landen-email-body-editor__empty-column,
+.landen-email-body-editor__empty-image {
+  background: rgba(248, 250, 252, .72);
+  border-color: #b9c8d7;
+  border-radius: var(--landen-ui-radius);
+  gap: 5px;
+  margin: 10px;
+  min-height: 86px;
+  padding: 14px 12px;
+}
+
+.landen-email-body-editor__empty-column strong,
+.landen-email-body-editor__empty-image strong {
+  font-size: 11px;
+}
+
+.landen-email-body-editor__empty-column small,
+.landen-email-body-editor__empty-image small {
+  font-size: 9.5px;
+  line-height: 1.35;
+}
+
+.landen-email-body-editor__image-preview.is-dynamic,
+.landen-email-body-editor__html-block {
+  border-radius: var(--landen-ui-radius);
+}
+
+.landen-email-body-editor__image-glyph {
+  border-radius: var(--landen-ui-radius-small);
+}
+
+/* Inspector: deliberately roomier, with 34px controls and clear sections. */
+.landen-email-body-editor__inspector-section,
+.landen-email-body-editor__inspector-group > div {
+  gap: 13px;
+}
+
+.landen-email-body-editor__inspector-group {
+  border-top-color: var(--landen-ui-border);
+  margin-top: 18px;
+  padding-top: 12px;
+}
+
+.landen-email-body-editor__inspector-group summary {
+  border-radius: var(--landen-ui-radius-small);
+  color: #344b60;
+  font-size: 11.5px;
+  margin: -4px -5px 10px;
+  padding: 5px;
+}
+
+.landen-email-body-editor__inspector-group summary:hover {
+  background: #f1f5f8;
+}
+
+.landen-email-body-editor__field {
+  color: #46586b;
+  font-size: 10.5px;
+  gap: 6px;
+}
+
+.landen-email-body-editor__field > input,
+.landen-email-body-editor__field > select,
+.landen-email-body-editor__number-input input,
+.landen-email-body-editor__color-input input[type="text"],
+.landen-email-body-editor__spacing input,
+.landen-email-body-editor__atomic-input {
+  border-color: #c9d5e1;
+  border-radius: var(--landen-ui-radius-small);
+  font-size: 11px;
+  min-height: 34px;
+  padding: 6px 8px;
+}
+
+.landen-email-body-editor__field > input:hover,
+.landen-email-body-editor__field > select:hover,
+.landen-email-body-editor__number-input input:hover,
+.landen-email-body-editor__color-input input[type="text"]:hover,
+.landen-email-body-editor__spacing input:hover,
+.landen-email-body-editor__atomic-input:hover {
+  border-color: #9fb4c8;
+}
+
+.landen-email-body-editor__field > input:focus,
+.landen-email-body-editor__field > select:focus,
+.landen-email-body-editor__number-input input:focus,
+.landen-email-body-editor__color-input input[type="text"]:focus,
+.landen-email-body-editor__spacing input:focus,
+.landen-email-body-editor__atomic-input:focus {
+  border-color: var(--landen-accent);
+  box-shadow: 0 0 0 2px var(--landen-ui-focus);
+  outline: none;
+}
+
+.landen-email-body-editor__number-input,
+.landen-email-body-editor__color-input {
+  gap: 7px;
+}
+
+.landen-email-body-editor__number-input em {
+  font-size: 9px;
+}
+
+.landen-email-body-editor__color-input input[type="color"] {
+  border-color: #c9d5e1;
+  border-radius: var(--landen-ui-radius-small);
+  height: 34px;
+  width: 39px;
+}
+
+.landen-email-body-editor__segmented button {
+  border-color: #c9d5e1;
+  font-size: 10px;
+  min-height: 32px;
+  padding: 6px 4px;
+}
+
+.landen-email-body-editor__segmented button:first-child { border-radius: var(--landen-ui-radius-small) 0 0 var(--landen-ui-radius-small); }
+.landen-email-body-editor__segmented button:last-child { border-radius: 0 var(--landen-ui-radius-small) var(--landen-ui-radius-small) 0; }
+
+.landen-email-body-editor__spacing {
+  gap: 8px;
+}
+
+.landen-email-body-editor__spacing legend {
+  font-size: 10.5px;
+  margin-bottom: 4px;
+}
+
+.landen-email-body-editor__spacing label {
+  font-size: 9px;
+  gap: 4px;
+}
+
+/* Rich-text toolbar: grouped, calmer and easier to scan. */
+.landen-tiptap-token-editor__toolbar {
+  background: #fff;
+  border-color: #cfdbe6;
+  border-radius: var(--landen-ui-radius);
+  box-shadow: 0 5px 14px rgba(28, 52, 75, .10);
+  gap: 4px;
+  margin: 0 0 8px;
+  max-width: 100%;
+  padding: 4px;
+  width: max-content;
+}
+
+.landen-tiptap-token-editor__toolbar-group {
+  align-items: center;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.landen-tiptap-token-editor__toolbar-group + .landen-tiptap-token-editor__toolbar-group {
+  border-left: 1px solid #e1e7ed;
+  margin-left: 2px;
+  padding-left: 5px;
+}
+
+.landen-tiptap-token-editor__toolbar button {
+  border-radius: var(--landen-ui-radius-small);
+  font-size: 11px;
+  min-height: 27px;
+  min-width: 27px;
+  padding: 4px 6px;
+}
+
+.landen-tiptap-token-editor__toolbar button:hover,
+.landen-tiptap-token-editor__toolbar button[aria-pressed="true"] {
+  background: #edf5fb;
+  border-color: #a8cce8;
+}
+
+.landen-tiptap-token-editor__color {
+  border-radius: var(--landen-ui-radius-small);
+  font-size: 9px;
+  gap: 4px;
+  min-height: 27px;
+  padding: 0 4px;
+}
+
+.landen-tiptap-token-editor__color:hover {
+  background: #f4f7fa;
+}
+
+.landen-tiptap-token-editor__color input {
+  height: 21px;
+  width: 23px;
+}
+
+.landen-tiptap-token-editor__content {
+  min-height: 28px;
+}
+
+/* Personalized values are semantic authoring tokens, but their typography    */
+/* follows the text context around them. A token in a 30px heading now reads  */
+/* at 30px; the same token in 12px body/subject text reads at 12px. The       */
+/* token keeps its authoring highlight/color while sizing, weight, family,    */
+/* spacing and line box stay proportional to the surrounding content.         */
+.landen-inline-dynamic-pill {
+  background: #eaf4fb;
+  border: 1px solid #b9d8ee;
+  border-radius: clamp(2px, .14em, var(--landen-ui-radius-small));
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  color: #0b568f;
+  font-family: inherit;
+  font-size: 1em;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  margin: 0;
+  max-width: min(18em, 70%);
+  padding-block: 0;
+  padding-inline: clamp(4px, .28em, 8px);
+  vertical-align: baseline;
+}
+
+/* Keep the token's border/highlight from forcing a noticeably taller line.   */
+/* This is especially important when body copy uses a compact line-height.    */
+.landen-tiptap-token-editor__content .landen-inline-dynamic-pill {
+  position: relative;
+  top: -0.01em;
+}
+
+.landen-inline-dynamic-pill:hover {
+  background: #deeffb;
+  border-color: #91c2e5;
+}
+
+.landen-inline-dynamic-pill--unknown {
+  background: #fff1f0;
+  border-color: #d77873;
+  color: #8a2f2a;
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+.landen-tiptap-token-editor__content .landen-inline-dynamic-pill.ProseMirror-selectednode {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgba(15, 108, 189, .78);
+}
+
+/* Keyboard accessibility should be visible everywhere the editor is clickable. */
+.landen-email-body-editor button:focus-visible,
+.landen-tiptap-token-editor__toolbar input:focus-visible,
+.landen-email-body-editor summary:focus-visible {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgba(15, 108, 189, .42);
+  outline: none;
+}
+
+/* Progressive desktop compression before the existing narrow/mobile layouts. */
+@container (max-width: 1200px) {
+  .landen-email-body-editor {
+    grid-template-columns: 178px minmax(430px, 1fr) 260px;
+  }
+
+  .landen-email-body-editor__palette {
+    padding-left: 11px;
+    padding-right: 11px;
+  }
+
+  .landen-email-body-editor__inspector {
+    padding-left: 13px;
+    padding-right: 13px;
+  }
+
+  .landen-email-body-editor__canvas {
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+}
+
+@container (max-width: 980px) {
+  .landen-email-body-editor {
+    grid-template-columns: 168px minmax(410px, 1fr);
+  }
+
+  .landen-email-body-editor__inspector {
+    border-left: 0;
+    border-top: 1px solid var(--landen-ui-border);
+    grid-column: 1 / -1;
+    max-height: none;
+    position: static;
+  }
+}
+
+@container (max-width: 620px) {
+  .landen-email-body-editor__palette,
+  .landen-email-body-editor__inspector {
+    padding: 16px;
+  }
+
+  .landen-email-body-editor__palette-grid {
+    gap: 8px;
+  }
+
+  .landen-email-body-editor__canvas {
+    padding: 24px 12px 54px;
+  }
+
+  .landen-email-body-editor__stage-toolbar {
+    align-items: flex-start;
+    gap: 8px;
+    min-height: 54px;
+  }
+
+  .landen-email-body-editor__stage-toolbar > span {
+    display: none;
+  }
+}
+
+
+/* ========================================================================== *
+ * UX refinement: one authoring rail + full-width rich text controls
+ * ========================================================================== */
+
+/* The dynamic-content experience now shares the editor's right rail with the
+   block/settings inspector. This gives the canvas the width that used to be
+   consumed by a second, independent outer sidebar. */
+.landen-email-workspace {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.landen-email-compose {
+  width: 100%;
+}
+
+.landen-email-body-editor {
+  grid-template-columns: 188px minmax(560px, 1fr) 330px;
+}
+
+.landen-email-body-editor__sidepane {
+  background: #fbfcfd;
+  max-height: min(900px, calc(100vh - 112px));
+  overflow: auto;
+  padding: 0;
+  scrollbar-gutter: stable;
+}
+
+.landen-email-body-editor__sidepane-tabs {
+  background: #f7f9fb;
+  border-bottom: 1px solid var(--landen-ui-border);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 8px;
+  position: sticky;
+  top: 0;
+  z-index: 25;
+}
+
+.landen-email-body-editor__sidepane-tabs button {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--landen-ui-radius-small);
+  color: #5f6f7f;
+  font-size: 11px;
+  font-weight: 650;
+  min-height: 32px;
+  padding: 6px 8px;
+}
+
+.landen-email-body-editor__sidepane-tabs button:hover:not(:disabled) {
+  background: #eef4f9;
+  color: #324b61;
+}
+
+.landen-email-body-editor__sidepane-tabs button.active {
+  background: #fff;
+  border-color: #cbd8e4;
+  box-shadow: 0 1px 3px rgba(25, 52, 78, .07);
+  color: var(--landen-accent-strong);
+}
+
+.landen-email-body-editor__settings-pane {
+  padding: 17px 16px 30px;
+}
+
+.landen-email-body-editor__settings-pane > header {
+  margin-bottom: 18px;
+}
+
+.landen-email-body-editor__settings-pane > header h3 {
+  font-size: 15px;
+  line-height: 1.3;
+  margin: 4px 0 3px;
+}
+
+.landen-email-body-editor__settings-pane > header p {
+  color: var(--landen-ui-text-subtle);
+  font-size: 11px;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.landen-email-body-editor__dynamic-pane {
+  min-height: 520px;
+}
+
+.landen-email-personalize--embedded {
+  border-left: 0;
+  min-height: 0;
+  width: 100%;
+}
+
+.landen-email-personalize--embedded .landen-email-personalize__header {
+  padding: 16px 14px 12px;
+}
+
+.landen-email-personalize--embedded .landen-email-personalize__header h2 {
+  font-size: 15px;
+}
+
+.landen-email-personalize--embedded .landen-email-personalize__header p {
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.landen-email-personalize--embedded .landen-dynamic-panel-tabs {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+.landen-email-personalize--embedded .landen-dynamic-values-page,
+.landen-email-personalize--embedded .landen-dynamic-config-page {
+  padding: 12px;
+}
+
+/* Rich text is a width-filling editor, not a content-sized floating control.
+   This keeps a short paragraph from collapsing into a tiny authoring target. */
+.landen-tiptap-token-editor,
+.landen-tiptap-token-editor__mount,
+.landen-tiptap-token-editor__content {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.landen-tiptap-token-editor__toolbar {
+  box-sizing: border-box;
+  justify-content: flex-start;
+  max-width: none;
+  width: 100%;
+}
+
+/* Only the active block carries formatting chrome. The email remains calm and
+   readable while the selected block gets the complete editing surface. */
+.landen-email-body-editor__block:not(.is-selected) .landen-tiptap-token-editor__toolbar {
+  display: none;
+}
+
+.landen-email-body-editor__block.is-selected .landen-tiptap-token-editor--paragraph .landen-tiptap-token-editor__content {
+  min-height: 72px;
+  padding: 7px 6px;
+}
+
+.landen-email-body-editor__block.is-selected .landen-tiptap-token-editor--heading .landen-tiptap-token-editor__content {
+  min-height: 50px;
+  padding: 4px 6px;
+}
+
+.landen-email-body-editor__block.is-selected .landen-tiptap-token-editor--button .landen-tiptap-token-editor__content {
+  min-height: 30px;
+  min-width: 90px;
+}
+
+/* Keep the full-width toolbar useful when a multi-column email makes one block
+   narrow: groups wrap as groups instead of turning into a very tall one-button
+   column. */
+.landen-tiptap-token-editor__toolbar-group {
+  flex: 0 0 auto;
+}
+
+@container (max-width: 1240px) {
+  .landen-email-body-editor {
+    grid-template-columns: 176px minmax(500px, 1fr) 300px;
+  }
+}
+
+@container (max-width: 1040px) {
+  .landen-email-body-editor {
+    grid-template-columns: 168px minmax(450px, 1fr) 280px;
+  }
+
+  /* Cancel the older 980px fallback until the rail truly needs to stack. */
+  .landen-email-body-editor__sidepane {
+    border-left: 1px solid var(--landen-ui-border);
+    border-top: 0;
+    grid-column: auto;
+    max-height: min(900px, calc(100vh - 112px));
+    position: sticky;
+  }
+}
+
+@container (max-width: 900px) {
+  .landen-email-body-editor {
+    grid-template-columns: 164px minmax(430px, 1fr);
+  }
+
+  .landen-email-body-editor__sidepane {
+    border-left: 0;
+    border-top: 1px solid var(--landen-ui-border);
+    grid-column: 1 / -1;
+    max-height: none;
+    position: static;
+  }
+}
+
+@container (max-width: 620px) {
+  .landen-email-body-editor {
+    grid-template-columns: 1fr;
+  }
+
+  .landen-email-body-editor__palette,
+  .landen-email-body-editor__stage,
+  .landen-email-body-editor__sidepane {
+    grid-column: 1;
+  }
+
+  .landen-email-body-editor__palette {
+    border-bottom: 1px solid var(--landen-ui-border);
+    border-right: 0;
+  }
+
+  .landen-email-body-editor__sidepane-tabs {
+    position: static;
+  }
+}
+
+/* ========================================================================== *
+ * Focus composer: spacious rich-text editing + authoring zoom
+ *
+ * The delivery document is still rendered at its configured content width.
+ * These rules affect only the authoring surface. The formatting ribbon is
+ * deliberately detached from narrow email columns so a 3-column row never
+ * turns the text controls into a vertical stack.
+ * ========================================================================== */
+
+.landen-email-body-editor {
+  grid-template-columns: 176px minmax(620px, 1fr) 304px;
+  min-height: 700px;
+}
+
+.landen-email-body-editor__stage {
+  display: flex;
+  flex-direction: column;
+  min-height: 700px;
+}
+
+.landen-email-body-editor__stage-toolbar {
+  flex: 0 0 auto;
+  gap: 16px;
+  min-height: 58px;
+  padding: 9px 14px 9px 16px;
+}
+
+.landen-email-body-editor__stage-title {
+  display: flex;
+  flex-direction: column;
+  min-width: 150px;
+}
+
+.landen-email-body-editor__stage-title strong {
+  font-size: 13px;
+  letter-spacing: -.01em;
+}
+
+.landen-email-body-editor__stage-title small {
+  margin-top: 2px;
+}
+
+.landen-email-body-editor__stage-actions {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.landen-email-body-editor__drag-hint {
+  color: #718092;
+  font-size: 9px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.landen-email-body-editor__zoom {
+  align-items: center;
+  background: #f7f9fb;
+  border: 1px solid #ced9e4;
+  border-radius: 5px;
+  display: inline-flex;
+  flex: 0 0 auto;
+  height: 31px;
+  overflow: hidden;
+}
+
+.landen-email-body-editor__zoom button {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: #3d5265;
+  display: inline-flex;
+  font-size: 13px;
+  height: 100%;
+  justify-content: center;
+  min-width: 30px;
+  padding: 0 8px;
+}
+
+.landen-email-body-editor__zoom button + button {
+  border-left: 1px solid #d9e2ea;
+}
+
+.landen-email-body-editor__zoom button:hover:not(:disabled) {
+  background: #eaf3fb;
+  color: var(--landen-accent-strong);
+}
+
+.landen-email-body-editor__zoom .landen-email-body-editor__zoom-value {
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  min-width: 50px;
+}
+
+/* Shared formatting dock: inspired by the persistent horizontal toolbar
+   patterns in Tiptap's open-source Simple Editor and Lexical Playground, but
+   implemented locally so no additional UI package is introduced. */
+.landen-email-body-editor__format-dock {
+  align-items: stretch;
+  background: #f8fafc;
+  border-bottom: 1px solid #dbe3ed;
+  display: none;
+  flex: 0 0 auto;
+  min-height: 58px;
+  padding: 8px 12px;
+  position: relative;
+  z-index: 18;
+}
+
+.landen-email-body-editor__format-dock.is-active {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(112px, 145px) minmax(0, 1fr);
+}
+
+.landen-email-body-editor__format-dock-context {
+  align-content: center;
+  border-right: 1px solid #dfe6ed;
+  display: grid;
+  min-width: 0;
+  padding: 1px 10px 1px 2px;
+}
+
+.landen-email-body-editor__format-dock-context > span {
+  color: #6f7e8d;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.landen-email-body-editor__format-dock-context strong {
+  color: #263b4d;
+  font-size: 12px;
+  line-height: 1.2;
+  margin-top: 2px;
+}
+
+.landen-email-body-editor__format-dock-context small {
+  color: #7b8896;
+  display: block;
+  font-size: 8px;
+  line-height: 1.25;
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.landen-email-body-editor__format-dock-host {
+  align-items: center;
+  display: flex;
+  min-width: 0;
+}
+
+/* The ribbon owns the available STAGE width, not the email column width. */
+.landen-email-body-editor__format-dock-host .landen-tiptap-token-editor__toolbar {
+  background: #fff;
+  border: 1px solid #ced9e4;
+  border-radius: 5px;
+  box-shadow: 0 1px 3px rgba(28, 52, 75, .07);
+  box-sizing: border-box;
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: nowrap;
+  gap: 4px;
+  margin: 0;
+  min-height: 40px;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 5px;
+  scrollbar-width: thin;
+  width: 100%;
+}
+
+.landen-email-body-editor__format-dock-host .landen-tiptap-token-editor__toolbar-group {
+  align-items: center;
+  display: inline-flex;
+  flex: 0 0 auto;
+  gap: 2px;
+}
+
+.landen-email-body-editor__format-dock-host .landen-tiptap-token-editor__toolbar-spacer {
+  flex: 1 1 auto;
+  min-width: 8px;
+}
+
+.landen-email-body-editor__format-dock-host .landen-tiptap-token-editor__toolbar-divider {
+  align-self: stretch;
+  background: #e1e7ed;
+  flex: 0 0 1px;
+  margin: 4px 2px;
+  width: 1px;
+}
+
+.landen-email-body-editor__format-dock-host .landen-tiptap-token-editor__toolbar button {
+  border-radius: 4px;
+  font-size: 10.5px;
+  font-weight: 550;
+  min-height: 30px;
+  min-width: 30px;
+  padding: 4px 8px;
+  white-space: nowrap;
+}
+
+.landen-email-body-editor__format-dock-host .landen-tiptap-token-editor__toolbar-group.is-emphasis button {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 12px;
+  min-width: 31px;
+  padding-left: 7px;
+  padding-right: 7px;
+}
+
+.landen-email-body-editor__format-dock-host .landen-tiptap-token-editor__color {
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font-size: 9px;
+  gap: 5px;
+  min-height: 30px;
+  padding: 2px 6px;
+}
+
+.landen-email-body-editor__format-dock-host .landen-tiptap-token-editor__color:hover {
+  background: #f1f6fa;
+  border-color: #d5e1eb;
+}
+
+.landen-email-body-editor__format-dock-host .landen-tiptap-token-editor__color input {
+  border: 1px solid #c7d2dc;
+  border-radius: 3px;
+  height: 22px;
+  padding: 1px;
+  width: 25px;
+}
+
+/* There is no longer an inline formatting bar competing with content width.
+   In standalone uses (without a dock target), TiptapTokenEditor still renders
+   its local toolbar normally. */
+.landen-email-body-editor__block .landen-tiptap-token-editor__mount {
+  width: 100%;
+}
+
+/* A selected paragraph becomes a real writing surface. Its delivery padding
+   and email width are unchanged; only the transient authoring target expands. */
+.landen-email-body-editor__block.is-selected .landen-tiptap-token-editor--paragraph {
+  min-height: 108px;
+}
+
+.landen-email-body-editor__block.is-selected .landen-tiptap-token-editor--paragraph .landen-tiptap-token-editor__mount {
+  min-height: 108px;
+}
+
+.landen-email-body-editor__block.is-selected .landen-tiptap-token-editor--paragraph .landen-tiptap-token-editor__content {
+  cursor: text;
+  min-height: 108px;
+  padding: 11px 10px 14px;
+  user-select: text;
+}
+
+.landen-email-body-editor__block.is-selected .landen-tiptap-token-editor--heading .landen-tiptap-token-editor__content {
+  cursor: text;
+  min-height: 62px;
+  padding: 8px 9px 10px;
+  user-select: text;
+}
+
+.landen-email-body-editor__block.is-selected .landen-tiptap-token-editor--button .landen-tiptap-token-editor__content {
+  cursor: text;
+  min-height: 32px;
+  min-width: 110px;
+  user-select: text;
+}
+
+.landen-tiptap-token-editor__content {
+  caret-color: var(--landen-accent-strong);
+  cursor: text;
+  user-select: text;
+}
+
+.landen-tiptap-token-editor__content ::selection,
+.landen-tiptap-token-editor__content::selection {
+  background: rgba(15, 108, 189, .22);
+}
+
+/* Keep atom tokens selectable as one unit without blocking selection of the
+   normal text around them. */
+.landen-tiptap-token-editor__content .landen-inline-dynamic-pill {
+  user-select: all;
+}
+
+/* Authoring sheet: larger, more document-like, while the configured delivery
+   width remains the source of truth. The React-level `zoom` is view-only. */
+.landen-email-body-editor__canvas {
+  flex: 1 1 auto;
+  min-height: 620px;
+  overflow: auto;
+  padding: 34px 30px 72px;
+}
+
+.landen-email-body-editor__canvas-sheet {
+  background: #fff;
+  box-shadow: 0 10px 34px rgba(25, 45, 70, .16), 0 0 0 1px rgba(117, 137, 158, .08);
+  margin: 0 auto;
+  min-height: 390px;
+  transition: box-shadow .15s ease;
+  width: 100%;
+}
+
+.landen-email-body-editor__canvas-sheet:focus-within {
+  box-shadow: 0 12px 38px rgba(25, 45, 70, .19), 0 0 0 1px rgba(15, 108, 189, .18);
+}
+
+/* Selected text blocks get a calm editor boundary that reads as an editing
+   target rather than another email border. */
+.landen-email-body-editor__block.is-selected .landen-tiptap-token-editor--paragraph .landen-tiptap-token-editor__mount,
+.landen-email-body-editor__block.is-selected .landen-tiptap-token-editor--heading .landen-tiptap-token-editor__mount {
+  background: rgba(255, 255, 255, .78);
+  box-shadow: inset 0 0 0 1px rgba(15, 108, 189, .16);
+}
+
+/* Give row/block action chrome enough room without making the email itself
+   feel dense. */
+.landen-email-body-editor__row-controls,
+.landen-email-body-editor__block-controls {
+  min-height: 25px;
+}
+
+.landen-email-body-editor__block-controls button,
+.landen-email-body-editor__row-controls button {
+  min-height: 21px;
+  padding-left: 6px;
+  padding-right: 6px;
+}
+
+@container (max-width: 1240px) {
+  .landen-email-body-editor {
+    grid-template-columns: 166px minmax(540px, 1fr) 286px;
+  }
+
+  .landen-email-body-editor__format-dock.is-active {
+    grid-template-columns: 112px minmax(0, 1fr);
+  }
+
+  .landen-email-body-editor__format-dock-context small {
+    display: none;
+  }
+}
+
+@container (max-width: 1060px) {
+  .landen-email-body-editor {
+    grid-template-columns: 158px minmax(500px, 1fr) 270px;
+  }
+
+  .landen-email-body-editor__drag-hint {
+    display: none;
+  }
+}
+
+@container (max-width: 930px) {
+  .landen-email-body-editor {
+    grid-template-columns: 154px minmax(480px, 1fr);
+  }
+
+  .landen-email-body-editor__sidepane {
+    border-left: 0;
+    border-top: 1px solid var(--landen-ui-border);
+    grid-column: 1 / -1;
+    max-height: none;
+    position: static;
+  }
+}
+
+@container (max-width: 720px) {
+  .landen-email-body-editor__format-dock.is-active {
+    grid-template-columns: 1fr;
+  }
+
+  .landen-email-body-editor__format-dock-context {
+    border-bottom: 1px solid #dfe6ed;
+    border-right: 0;
+    grid-template-columns: auto auto 1fr;
+    gap: 6px;
+    padding: 0 2px 6px;
+  }
+
+  .landen-email-body-editor__format-dock-context span,
+  .landen-email-body-editor__format-dock-context strong {
+    align-self: center;
+    margin: 0;
+  }
+}
+
+@container (max-width: 620px) {
+  .landen-email-body-editor {
+    display: block;
+    min-height: 0;
+  }
+
+  .landen-email-body-editor__stage {
+    min-height: 620px;
+  }
+
+  .landen-email-body-editor__canvas {
+    min-height: 520px;
+    padding: 24px 12px 58px;
+  }
+
+  .landen-email-body-editor__stage-actions {
+    gap: 6px;
+  }
+}
+
+/* Final dock geometry: the formatting control itself owns the entire stage
+   width. Context is a slim caption above it rather than a competing column. */
+.landen-email-body-editor__format-dock.is-active {
+  gap: 5px;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 7px 12px 9px;
+}
+
+.landen-email-body-editor__format-dock-context {
+  align-items: center;
+  border: 0;
+  display: flex;
+  gap: 6px;
+  min-height: 15px;
+  padding: 0 2px;
+}
+
+.landen-email-body-editor__format-dock-context > span,
+.landen-email-body-editor__format-dock-context strong,
+.landen-email-body-editor__format-dock-context small {
+  margin: 0;
+}
+
+.landen-email-body-editor__format-dock-context strong::after {
+  color: #a3afba;
+  content: "·";
+  font-weight: 400;
+  margin-left: 6px;
+}
+
+.landen-email-body-editor__format-dock-context small {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+@container (max-width: 1240px) {
+  .landen-email-body-editor__format-dock.is-active {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container (max-width: 720px) {
+  .landen-email-body-editor__format-dock-context {
+    border: 0;
+    display: flex;
+    padding: 0 2px;
+  }
+}
+
+
+/* ========================================================================== *
+ * Composer interaction pass: real-scale authoring, HTML preview/source split,
+ * text highlighting, and forgiving block drag/drop.
+ * ========================================================================== */
+
+/* The body is physically enlarged by React (1.6x dimensions), not CSS zoom.
+   Keep enough workspace for that real geometry and let the canvas scroll when
+   the host is narrower. Pointer/caret/drop coordinates therefore stay native. */
+.landen-email-body-editor {
+  grid-template-columns: 164px minmax(700px, 1fr) 360px;
+  min-height: 760px;
+}
+
+.landen-email-body-editor__stage {
+  min-width: 0;
+}
+
+.landen-email-body-editor__canvas {
+  min-height: 680px;
+  overflow: auto;
+  padding: 38px 34px 82px;
+  scrollbar-gutter: stable both-edges;
+}
+
+.landen-email-body-editor__canvas-sheet {
+  flex: 0 0 auto;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* HTML is never a source editor on the email canvas. The canvas gets a safe,
+   isolated rendered preview; source editing lives only in the right rail. */
+.landen-email-body-editor__html-preview {
+  background: #fff;
+  border: 1px solid #d6e0e9;
+  border-radius: 5px;
+  box-shadow: 0 1px 3px rgba(26, 49, 72, .06);
+  overflow: hidden;
+  position: relative;
+}
+
+.landen-email-body-editor__html-preview-label {
+  align-items: center;
+  background: #f7f9fb;
+  border-bottom: 1px solid #e1e7ed;
+  color: #46596b;
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  min-height: 28px;
+  padding: 4px 8px;
+}
+
+.landen-email-body-editor__html-preview-label strong {
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.landen-email-body-editor__html-preview-label small {
+  color: #778695;
+  font-size: 8.5px;
+}
+
+.landen-email-body-editor__html-preview-frame {
+  background: #fff;
+  border: 0;
+  display: block;
+  min-height: 180px;
+  pointer-events: none;
+  width: 100%;
+}
+
+.landen-email-body-editor__html-source {
+  background: #fff;
+  border: 1px solid #ccd8e3;
+  border-radius: 5px;
+  box-shadow: 0 1px 3px rgba(29, 55, 80, .05);
+  overflow: hidden;
+}
+
+.landen-email-body-editor__html-source-header {
+  align-items: flex-start;
+  background: #f7f9fb;
+  border-bottom: 1px solid #dce4eb;
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  padding: 9px 10px 8px;
+}
+
+.landen-email-body-editor__html-source-header > div {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.landen-email-body-editor__html-source-header strong {
+  color: #2e4559;
+  font-size: 11px;
+}
+
+.landen-email-body-editor__html-source-header small {
+  color: #748392;
+  font-size: 9px;
+  line-height: 1.35;
+}
+
+.landen-email-body-editor__html-source-header > span {
+  background: #edf4fa;
+  border: 1px solid #c8dbea;
+  border-radius: 3px;
+  color: #3b6484;
+  flex: 0 0 auto;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  padding: 2px 5px;
+  text-transform: uppercase;
+}
+
+.landen-email-body-editor__html-source-input {
+  background: #fff !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: #172b3a !important;
+  font-family: Consolas, "SFMono-Regular", "Courier New", monospace !important;
+  font-size: 11.5px !important;
+  line-height: 1.58 !important;
+  max-height: 520px;
+  min-height: 340px !important;
+  overflow: auto;
+  padding: 12px 13px 16px !important;
+  tab-size: 2;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.landen-email-body-editor__html-source-input:focus {
+  box-shadow: inset 0 0 0 2px rgba(15, 108, 189, .22) !important;
+  outline: none;
+}
+
+/* Highlight is a first-class inline formatting action. The native <mark>
+   stays proportional to surrounding text and does not change line geometry. */
+.landen-tiptap-token-editor__content mark {
+  border-radius: 1px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  color: inherit;
+  padding: 0 .04em;
+}
+
+.landen-tiptap-token-editor__color--highlight input {
+  cursor: pointer;
+}
+
+/* Block DnD is intentionally generous. During a drag every insertion seam
+   opens into a real target; hovering anywhere on a block chooses its top or
+   bottom edge, so users do not have to hit a 3px line. */
+.landen-email-body-editor__insertion {
+  height: 8px;
+  margin: -4px 0;
+  transition: height .1s ease, margin .1s ease, background-color .1s ease;
+}
+
+.landen-email-body-editor.is-block-dragging .landen-email-body-editor__insertion,
+.landen-email-body-editor__insertion.is-drag-mode {
+  height: 24px;
+  margin: -12px 0;
+}
+
+.landen-email-body-editor__insertion::after {
+  left: 9px;
+  right: 9px;
+  top: 10px;
+  transition: opacity .08s ease, height .08s ease, box-shadow .08s ease;
+}
+
+.landen-email-body-editor.is-block-dragging .landen-email-body-editor__insertion::after,
+.landen-email-body-editor__insertion.is-drag-mode::after {
+  background: #9fc7e6;
+  height: 2px;
+  opacity: .45;
+}
+
+.landen-email-body-editor__insertion.is-active::after {
+  background: var(--landen-accent);
+  box-shadow: 0 0 0 3px rgba(15, 108, 189, .12);
+  height: 4px;
+  opacity: 1;
+  top: 9px;
+}
+
+.landen-email-body-editor.is-block-dragging .landen-email-body-editor__insertion > span,
+.landen-email-body-editor__insertion.is-drag-mode > span {
+  color: #59738a;
+  display: block;
+  font-size: 8px;
+  font-weight: 650;
+  line-height: 24px;
+  opacity: 0;
+  pointer-events: none;
+  text-align: center;
+}
+
+.landen-email-body-editor__insertion.is-active > span {
+  opacity: 1;
+}
+
+.landen-email-body-editor.is-block-dragging .landen-email-body-editor__block:not(.is-dragging) {
+  transition: border-color .08s ease, box-shadow .08s ease, opacity .08s ease;
+}
+
+.landen-email-body-editor.is-block-dragging .landen-email-body-editor__block:not(.is-dragging):hover {
+  border-color: #78afe0;
+  box-shadow: inset 0 0 0 1px rgba(15, 108, 189, .12);
+}
+
+.landen-email-body-editor__palette-item.is-dragging {
+  background: #eaf3fb;
+  border-color: #7fb2da;
+  box-shadow: 0 2px 8px rgba(15, 108, 189, .12);
+  opacity: .72;
+}
+
+.landen-email-body-editor__drag-handle:active {
+  cursor: grabbing !important;
+}
+
+/* Empty columns are full-sized drop targets while a block is being moved. */
+.landen-email-body-editor.is-block-dragging .landen-email-body-editor__empty-column {
+  background: #f6fbff;
+  border-color: #8abbe1;
+  box-shadow: inset 0 0 0 1px rgba(15, 108, 189, .07);
+}
+
+/* The right rail is intentionally a little wider now that it owns both
+   settings/dynamic content and, for HTML, a proper source editor. */
+.landen-email-body-editor__sidepane {
+  min-width: 0;
+}
+
+@container (max-width: 1260px) {
+  .landen-email-body-editor {
+    grid-template-columns: 156px minmax(620px, 1fr) 330px;
+  }
+}
+
+@container (max-width: 1080px) {
+  .landen-email-body-editor {
+    grid-template-columns: 150px minmax(560px, 1fr) 310px;
+  }
+}
+
+@container (max-width: 960px) {
+  .landen-email-body-editor {
+    grid-template-columns: 150px minmax(560px, 1fr);
+  }
+
+  .landen-email-body-editor__sidepane {
+    border-left: 0;
+    border-top: 1px solid var(--landen-ui-border);
+    grid-column: 1 / -1;
+    max-height: none;
+    position: static;
+  }
+}
+
+@container (max-width: 620px) {
+  .landen-email-body-editor {
+    display: block;
+  }
+
+  .landen-email-body-editor__canvas {
+    padding: 24px 10px 60px;
+  }
+}
+
+/* ========================================================================== *
+ * Drag/drop validation hardening
+ *
+ * Drop feedback is deliberately local to the actual accepted surface. Native
+ * HTML drag events can move through many nested contenteditable descendants;
+ * these states make the resolved target obvious without changing email layout.
+ * ========================================================================== */
+
+.landen-email-body-editor__drag-handle,
+.landen-email-body-editor__palette-item[draggable="true"],
+.landen-dynamic-value-card[draggable="true"] {
+  cursor: grab;
+}
+
+.landen-email-body-editor__drag-handle:active,
+.landen-email-body-editor__palette-item.is-dragging,
+.landen-dynamic-value-card[draggable="true"]:active {
+  cursor: grabbing;
+}
+
+.landen-email-body-editor__block.is-dynamic-drop {
+  border-color: #4e9bd6;
+  box-shadow: inset 0 0 0 2px rgba(15, 108, 189, .16), 0 0 0 4px rgba(15, 108, 189, .08);
+}
+
+.landen-email-body-editor__block.is-dynamic-drop .landen-email-body-editor__html-preview,
+.landen-email-body-editor__block.is-dynamic-drop .landen-email-body-editor__image-preview,
+.landen-email-body-editor__block.is-dynamic-drop .landen-email-body-editor__empty-image {
+  background-color: #f4f9fd;
+}
+
+.landen-email-body-editor__column.is-dynamic-drop .landen-email-body-editor__empty-column {
+  background: #eef7fe;
+  border-color: #4e9bd6;
+  box-shadow: inset 0 0 0 2px rgba(15, 108, 189, .10);
+}
+
+.landen-tiptap-token-editor__content.is-dynamic-dragover {
+  background: rgba(234, 246, 255, .82);
+  box-shadow: inset 0 0 0 2px rgba(15, 108, 189, .30);
+  outline: 1px solid rgba(15, 108, 189, .14);
+  outline-offset: 1px;
+}
+
+.landen-email-body-editor.is-block-dragging .landen-email-body-editor__canvas-sheet {
+  box-shadow: 0 12px 40px rgba(25, 45, 70, .18), 0 0 0 2px rgba(15, 108, 189, .10);
+}
+
+.landen-email-body-editor.is-block-dragging .landen-email-body-editor__insertion.is-active > span {
+  background: #ffffff;
+  border: 1px solid #8bbce2;
+  border-radius: 3px;
+  box-shadow: 0 1px 4px rgba(25, 55, 82, .10);
+  color: #1f5f90;
+  display: inline-block;
+  left: 50%;
+  line-height: 18px;
+  opacity: 1;
+  padding: 0 7px;
+  position: absolute;
+  top: 3px;
+  transform: translateX(-50%);
+}
+
+/* Dragging should not select card text or make the source feel sticky. */
+.landen-email-body-editor.is-block-dragging .landen-email-body-editor__palette,
+.landen-dynamic-value-card[draggable="true"] {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+
+/* ========================================================================== *
+ * Editing interaction guardrails
+ *
+ * Row/block action bars visually span the block, but only their actual buttons
+ * should catch the pointer. This prevents transparent chrome from sitting over
+ * neighboring paragraph/heading/button text and stealing the caret.
+ * ========================================================================== */
+.landen-email-body-editor__row:hover > .landen-email-body-editor__row-controls,
+.landen-email-body-editor__block:hover > .landen-email-body-editor__block-controls,
+.landen-email-body-editor__block.is-selected > .landen-email-body-editor__block-controls {
+  pointer-events: none;
+}
+
+.landen-email-body-editor__row-controls button,
+.landen-email-body-editor__block-controls button {
+  pointer-events: auto;
+}
+
+/* Native text editing/selection must always win inside the rich editor. */
+.landen-tiptap-token-editor__mount,
+.landen-tiptap-token-editor__content {
+  pointer-events: auto;
+  touch-action: auto;
+}
+
+.landen-tiptap-token-editor__content[contenteditable="true"] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* Insertion seams are drag affordances, not normal editing overlays. Keep them
+ * click-through until a block drag is actually active. */
+.landen-email-body-editor__insertion {
+  pointer-events: none;
+}
+
+.landen-email-body-editor.is-block-dragging .landen-email-body-editor__insertion,
+.landen-email-body-editor__insertion.is-drag-mode {
+  pointer-events: auto;
+}

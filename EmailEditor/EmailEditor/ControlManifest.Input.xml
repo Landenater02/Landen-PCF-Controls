@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest>
+  <control
+    namespace="LandenPCF"
+    constructor="DynamicEmailEditor"
+    version="1.11.1"
+    display-name-key="Dynamic Email Editor"
+    description-key="Guided Dataverse email designer for configuring triggers, recipients, personalization, testing, and reusable email content."
+    control-type="virtual">
+    <property
+      name="emailHtml"
+      display-name-key="Email HTML"
+      description-key="The Email Communications multiline text column that stores send-ready HTML and the encoded editor state."
+      of-type="Multiple"
+      usage="bound"
+      required="true" />
+    <property
+      name="dynamicContentConfig"
+      display-name-key="Initial dynamic content"
+      description-key="Optional JSON array of initial dynamic content definitions."
+      of-type="Multiple"
+      usage="input"
+      required="false" />
+    <property
+      name="unlayerProjectId"
+      display-name-key="Legacy editor project ID"
+      description-key="Deprecated compatibility input. The local block editor does not call an external editor service."
+      of-type="Whole.None"
+      usage="input"
+      required="false" />
+    <property
+      name="entityId"
+      display-name-key="Current record ID"
+      description-key="Optional current Email Communication record ID. Bind to the table primary ID on model-driven forms."
+      of-type="SingleLine.Text"
+      usage="input"
+      required="false" />
+    <property
+      name="entityName"
+      display-name-key="Current table name"
+      description-key="Optional logical table name for the current record. Bind to entitylogicalname or a static value on model-driven forms."
+      of-type="SingleLine.Text"
+      usage="input"
+      required="false" />
+    <feature-usage>
+      <uses-feature name="WebAPI" required="true" />
+    </feature-usage>
+    <resources>
+      <code path="index.ts" order="1" />
+      <css path="css/EmailEditor.css" order="1" />
+      <platform-library name="React" version="16.14.0" />
+    </resources>
+  </control>
+</manifest>

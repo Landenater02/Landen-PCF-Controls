@@ -1,0 +1,27 @@
+{
+  "SolutionType": 2,
+  "Organizations": [
+    {
+      "ConnectionProtocol": 3072,
+      "OrganizationDisplayName": "LandenHawley Demo",
+      "OrganizationName": "unq1e27c753398ff1119969000d3a59e",
+      "OrganizationUrl": "https://orge142bb89.crm.dynamics.com",
+      "CurrentSolution": {
+        "Id": "9861df75-1ed0-45a3-8486-56d2c8052ab0",
+        "Name": "EmailEditorPCF",
+        "UniqueName": "EmailEditorPCF"
+      },
+      "Projects": [
+        {
+          "Name": "\\AkrivisOS - Power Apps - PCF\\ComparableMapSelector\\ComparableMapSelector.pcfproj",
+          "RemoveLinksToFilesThatDoNotExistOnDisk": true,
+          "Properties": [
+            {
+              "PropertiesType": 7
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
