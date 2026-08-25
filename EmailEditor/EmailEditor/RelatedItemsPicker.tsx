@@ -113,6 +113,17 @@ export const RelatedItemsPicker: React.FC<RelatedItemsPickerProps> = ({
     return () => { cancelled = true; };
   }, [initialSource, root.logicalName, service]);
 
+  React.useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent): void => {
+      if (event.key === "Escape") {
+        event.stopPropagation();
+        onCancel();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [onCancel]);
+
   const navigateParent = async (relationship: RelationshipMetadataItem): Promise<void> => {
     setLoading(true);
     setError("");

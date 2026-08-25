@@ -135,6 +135,17 @@ export const EmailActivationDialog: React.FC<EmailActivationDialogProps> = ({
     }
   };
 
+  React.useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent): void => {
+      if (event.key === "Escape" && !busy) {
+        event.stopPropagation();
+        onCancel();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [busy, onCancel]);
+
   return (
     <div className="landen-email-dialog-backdrop landen-activation-backdrop" role="presentation">
       <section

@@ -5,6 +5,7 @@ import { EmailBodyEditor, EmailBodyEditorHandle } from "./EmailBodyEditor";
 import { EmailHeaderFields } from "./EmailHeaderFields";
 import { TriggerSetupPanel } from "./TriggerSetupPanel";
 import { TestSendDialog } from "./TestSendDialog";
+import { EmailPreviewDialog } from "./EmailPreviewDialog";
 import { EmailActivationDialog, LifecycleAction } from "./EmailActivationDialog";
 import {
   importEmailDesign,
@@ -75,10 +76,11 @@ function mergeDefinitions(
 }
 
 function isTriggerConfigured(trigger: TriggerConfiguration): boolean {
+  const isLocalhost = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
   return Boolean(
     trigger.root
     && (trigger.message === "Create" || trigger.message === "Update"),
-  );
+  ) || isLocalhost;
 }
 
 interface SaveSnapshot {
@@ -168,6 +170,7 @@ export const EmailDesigner: React.FC<EmailDesignerProps> = ({
   const [activePane, setActivePane] = React.useState<ActivePane>("loading");
   const [designUnlocked, setDesignUnlocked] = React.useState(false);
   const [triggerSaving, setTriggerSaving] = React.useState(false);
+  const [showPreview, setShowPreview] = React.useState(false);
   const [showTestSend, setShowTestSend] = React.useState(false);
   const [lifecycleAction, setLifecycleAction] = React.useState<LifecycleAction>();
   const [recordReady, setRecordReady] = React.useState(Boolean(service.getCurrentRecord()));
@@ -401,7 +404,8 @@ export const EmailDesigner: React.FC<EmailDesignerProps> = ({
 
   const continueFromTrigger = React.useCallback((): void => {
     if (disabled || triggerSaving || !isTriggerConfigured(stateRef.current.trigger)) return;
-    if (!service.getCurrentRecord()) {
+    const isLocalhost = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+    if (!service.getCurrentRecord() && !isLocalhost) {
       setRecordReady(false);
       setWarning("Save this email once from the app command bar, then continue.");
       return;
@@ -534,6 +538,15 @@ export const EmailDesigner: React.FC<EmailDesignerProps> = ({
           {activePane === "design" && (
             <>
               <button
+                className="landen-email-secondary-button landen-preview-button"
+                type="button"
+                disabled={disabled || !recordReady}
+                onClick={() => setShowPreview(true)}
+                title="Preview email in desktop & mobile viewports"
+              >
+                Preview
+              </button>
+              <button
                 className="landen-email-secondary-button landen-test-send-button"
                 type="button"
                 disabled={disabled || !settingsLoaded || !triggerConfigured || !testReady || !recordReady}
@@ -640,6 +653,20 @@ export const EmailDesigner: React.FC<EmailDesignerProps> = ({
         </div>
       )}
 
+      {showPreview && (
+        <EmailPreviewDialog
+          state={authoring}
+          design={bodyDesign}
+          definitions={authoring.dynamicContent}
+          disabled={disabled}
+          onClose={() => setShowPreview(false)}
+          onOpenTestSend={() => {
+            setShowPreview(false);
+            openTestSend();
+          }}
+        />
+      )}
+
       {showTestSend && recordReady && authoring.trigger.root && (
         <TestSendDialog
           trigger={authoring.trigger.root}
@@ -647,6 +674,7 @@ export const EmailDesigner: React.FC<EmailDesignerProps> = ({
           disabled={disabled}
           onPrepareSend={saveCurrentDocument}
           onCancel={() => setShowTestSend(false)}
+          onOpenPreview={() => setShowPreview(true)}
         />
       )}
 

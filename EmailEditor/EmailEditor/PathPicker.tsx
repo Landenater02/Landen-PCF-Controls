@@ -118,6 +118,17 @@ export const PathPicker: React.FC<PathPickerProps> = ({
     return () => { cancelled = true; };
   }, [initialSegments, root.logicalName, service]);
 
+  React.useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent): void => {
+      if (event.key === "Escape") {
+        event.stopPropagation();
+        onCancel();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [onCancel]);
+
   const navigate = async (relationship: RelationshipMetadataItem): Promise<void> => {
     if (relationship.collection) {
       return;

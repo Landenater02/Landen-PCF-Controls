@@ -8,6 +8,7 @@ export interface TestSendDialogProps {
   disabled: boolean;
   onPrepareSend: () => Promise<void>;
   onCancel: () => void;
+  onOpenPreview?: () => void;
 }
 
 type DialogPhase = "ready" | "preparing" | "queued" | "sent" | "failed";
@@ -34,6 +35,7 @@ export const TestSendDialog: React.FC<TestSendDialogProps> = ({
   disabled,
   onPrepareSend,
   onCancel,
+  onOpenPreview,
 }) => {
   const [search, setSearch] = React.useState("");
   const [rows, setRows] = React.useState<TestSendRow[]>([]);
@@ -48,6 +50,17 @@ export const TestSendDialog: React.FC<TestSendDialogProps> = ({
   const cancelledRef = React.useRef(false);
 
   React.useEffect(() => () => { cancelledRef.current = true; }, []);
+
+  React.useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent): void => {
+      if (event.key === "Escape" && (phase === "ready" || phase === "sent" || phase === "failed")) {
+        event.stopPropagation();
+        onCancel();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [phase, onCancel]);
 
   React.useEffect(() => {
     let active = true;
@@ -233,7 +246,22 @@ export const TestSendDialog: React.FC<TestSendDialogProps> = ({
         )}
 
         <footer className="landen-email-dialog__footer">
-          <button type="button" disabled={phase === "preparing"} onClick={onCancel}>{phase === "sent" ? "Close" : "Cancel"}</button>
+          <div style={{ display: "flex", gap: "8px" }}>
+            <button type="button" disabled={phase === "preparing"} onClick={onCancel}>{phase === "sent" ? "Close" : "Cancel"}</button>
+            {phase !== "sent" && onOpenPreview && (
+              <button
+                type="button"
+                className="landen-email-secondary-button"
+                disabled={busy}
+                onClick={() => {
+                  onCancel();
+                  onOpenPreview();
+                }}
+              >
+                Preview design
+              </button>
+            )}
+          </div>
           {phase !== "sent" && (
             <button className="landen-email-primary-button" type="button" disabled={!canSend || busy} onClick={send}>
               {busy ? "Sending test…" : phase === "failed" ? "Try again" : "Send test email"}
